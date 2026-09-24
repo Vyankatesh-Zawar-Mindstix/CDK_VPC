@@ -1,0 +1,1951 @@
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·VPC_CDKon  master [✘!?] 
+➜ npm install --save-dev ts-node@10.9.2 typescript@5.9.3 @types/node
+
+added 15 packages, removed 1 package, changed 1 package, and audited 333 packages in 11s
+
+50 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·VPC_CDKon  master [✘!?] 
+➜ MY_IP="$(curl -4 -s https://checkip.amazonaws.com)"
+
+npx cdk --app "npx ts-node --prefer-ts-exts bin/vpc_cdk.ts" \
+  -c sshCidr="${MY_IP}/32" ls
+VpcNginxAlbStack
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·VPC_CDKon  master [✘!?] 
+➜ npx cdk --app "npx ts-node --prefer-ts-exts bin/vpc_cdk.ts" \
+  -c sshCidr="${MY_IP}/32" synth
+Resources:
+  LabVpc17F821B7:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.42.0.0/16
+      EnableDnsHostnames: true
+      EnableDnsSupport: true
+      InstanceTenancy: default
+      Tags:
+        - Key: Name
+          Value: VpcNginxAlbStack/LabVpc
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/LabVpc/Resource
+  LabVpcPublicSubnet1SubnetBE5AC483:
+    Type: AWS::EC2::Subnet
+    Properties:
+      AvailabilityZone: ap-south-1a
+      CidrBlock: 10.42.0.0/24
+      MapPublicIpOnLaunch: true
+      Tags:
+        - Key: aws-cdk:subnet-name
+          Value: Public
+        - Key: aws-cdk:subnet-type
+          Value: Public
+        - Key: Name
+          Value: VpcNginxAlbStack/LabVpc/PublicSubnet1
+      VpcId:
+        Ref: LabVpc17F821B7
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/LabVpc/PublicSubnet1/Subnet
+  LabVpcPublicSubnet1RouteTable5D022469:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      Tags:
+        - Key: Name
+          Value: VpcNginxAlbStack/LabVpc/PublicSubnet1
+      VpcId:
+        Ref: LabVpc17F821B7
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/LabVpc/PublicSubnet1/RouteTable
+  LabVpcPublicSubnet1RouteTableAssociationFE601F86:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      RouteTableId:
+        Ref: LabVpcPublicSubnet1RouteTable5D022469
+      SubnetId:
+        Ref: LabVpcPublicSubnet1SubnetBE5AC483
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/LabVpc/PublicSubnet1/RouteTableAssociation
+  LabVpcPublicSubnet1DefaultRouteD07C003C:
+    Type: AWS::EC2::Route
+    Properties:
+      DestinationCidrBlock: 0.0.0.0/0
+      GatewayId:
+        Ref: LabVpcIGW82336A21
+      RouteTableId:
+        Ref: LabVpcPublicSubnet1RouteTable5D022469
+    DependsOn:
+      - LabVpcVPCGW932EA6D0
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/LabVpc/PublicSubnet1/DefaultRoute
+  LabVpcPublicSubnet1EIP720BC466:
+    Type: AWS::EC2::EIP
+    Properties:
+      Domain: vpc
+      Tags:
+        - Key: Name
+          Value: VpcNginxAlbStack/LabVpc/PublicSubnet1
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/LabVpc/PublicSubnet1/EIP
+  LabVpcPublicSubnet1NATGateway629C5A67:
+    Type: AWS::EC2::NatGateway
+    Properties:
+      AllocationId:
+        Fn::GetAtt:
+          - LabVpcPublicSubnet1EIP720BC466
+          - AllocationId
+      SubnetId:
+        Ref: LabVpcPublicSubnet1SubnetBE5AC483
+      Tags:
+        - Key: Name
+          Value: VpcNginxAlbStack/LabVpc/PublicSubnet1
+    DependsOn:
+      - LabVpcPublicSubnet1DefaultRouteD07C003C
+      - LabVpcPublicSubnet1RouteTableAssociationFE601F86
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/LabVpc/PublicSubnet1/NATGateway
+  LabVpcPublicSubnet2Subnet17E729C0:
+    Type: AWS::EC2::Subnet
+    Properties:
+      AvailabilityZone: ap-south-1b
+      CidrBlock: 10.42.1.0/24
+      MapPublicIpOnLaunch: true
+      Tags:
+        - Key: aws-cdk:subnet-name
+          Value: Public
+        - Key: aws-cdk:subnet-type
+          Value: Public
+        - Key: Name
+          Value: VpcNginxAlbStack/LabVpc/PublicSubnet2
+      VpcId:
+        Ref: LabVpc17F821B7
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/LabVpc/PublicSubnet2/Subnet
+  LabVpcPublicSubnet2RouteTableA796C712:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      Tags:
+        - Key: Name
+          Value: VpcNginxAlbStack/LabVpc/PublicSubnet2
+      VpcId:
+        Ref: LabVpc17F821B7
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/LabVpc/PublicSubnet2/RouteTable
+  LabVpcPublicSubnet2RouteTableAssociationD6683741:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      RouteTableId:
+        Ref: LabVpcPublicSubnet2RouteTableA796C712
+      SubnetId:
+        Ref: LabVpcPublicSubnet2Subnet17E729C0
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/LabVpc/PublicSubnet2/RouteTableAssociation
+  LabVpcPublicSubnet2DefaultRouteC6E99F9A:
+    Type: AWS::EC2::Route
+    Properties:
+      DestinationCidrBlock: 0.0.0.0/0
+      GatewayId:
+        Ref: LabVpcIGW82336A21
+      RouteTableId:
+        Ref: LabVpcPublicSubnet2RouteTableA796C712
+    DependsOn:
+      - LabVpcVPCGW932EA6D0
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/LabVpc/PublicSubnet2/DefaultRoute
+  LabVpcAppSubnet1Subnet0940EC33:
+    Type: AWS::EC2::Subnet
+    Properties:
+      AvailabilityZone: ap-south-1a
+      CidrBlock: 10.42.2.0/24
+      MapPublicIpOnLaunch: false
+      Tags:
+        - Key: aws-cdk:subnet-name
+          Value: App
+        - Key: aws-cdk:subnet-type
+          Value: Private
+        - Key: Name
+          Value: VpcNginxAlbStack/LabVpc/AppSubnet1
+      VpcId:
+        Ref: LabVpc17F821B7
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/LabVpc/AppSubnet1/Subnet
+  LabVpcAppSubnet1RouteTable1D75BF7D:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      Tags:
+        - Key: Name
+          Value: VpcNginxAlbStack/LabVpc/AppSubnet1
+      VpcId:
+        Ref: LabVpc17F821B7
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/LabVpc/AppSubnet1/RouteTable
+  LabVpcAppSubnet1RouteTableAssociationF99A853A:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      RouteTableId:
+        Ref: LabVpcAppSubnet1RouteTable1D75BF7D
+      SubnetId:
+        Ref: LabVpcAppSubnet1Subnet0940EC33
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/LabVpc/AppSubnet1/RouteTableAssociation
+  LabVpcAppSubnet1DefaultRoute9682E8B1:
+    Type: AWS::EC2::Route
+    Properties:
+      DestinationCidrBlock: 0.0.0.0/0
+      NatGatewayId:
+        Ref: LabVpcPublicSubnet1NATGateway629C5A67
+      RouteTableId:
+        Ref: LabVpcAppSubnet1RouteTable1D75BF7D
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/LabVpc/AppSubnet1/DefaultRoute
+  LabVpcAppSubnet2Subnet2C75953A:
+    Type: AWS::EC2::Subnet
+    Properties:
+      AvailabilityZone: ap-south-1b
+      CidrBlock: 10.42.3.0/24
+      MapPublicIpOnLaunch: false
+      Tags:
+        - Key: aws-cdk:subnet-name
+          Value: App
+        - Key: aws-cdk:subnet-type
+          Value: Private
+        - Key: Name
+          Value: VpcNginxAlbStack/LabVpc/AppSubnet2
+      VpcId:
+        Ref: LabVpc17F821B7
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/LabVpc/AppSubnet2/Subnet
+  LabVpcAppSubnet2RouteTableD0A16EB5:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      Tags:
+        - Key: Name
+          Value: VpcNginxAlbStack/LabVpc/AppSubnet2
+      VpcId:
+        Ref: LabVpc17F821B7
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/LabVpc/AppSubnet2/RouteTable
+  LabVpcAppSubnet2RouteTableAssociationFDDF4E7E:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      RouteTableId:
+        Ref: LabVpcAppSubnet2RouteTableD0A16EB5
+      SubnetId:
+        Ref: LabVpcAppSubnet2Subnet2C75953A
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/LabVpc/AppSubnet2/RouteTableAssociation
+  LabVpcAppSubnet2DefaultRoute9ED6D293:
+    Type: AWS::EC2::Route
+    Properties:
+      DestinationCidrBlock: 0.0.0.0/0
+      NatGatewayId:
+        Ref: LabVpcPublicSubnet1NATGateway629C5A67
+      RouteTableId:
+        Ref: LabVpcAppSubnet2RouteTableD0A16EB5
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/LabVpc/AppSubnet2/DefaultRoute
+  LabVpcIGW82336A21:
+    Type: AWS::EC2::InternetGateway
+    Properties:
+      Tags:
+        - Key: Name
+          Value: VpcNginxAlbStack/LabVpc
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/LabVpc/IGW
+  LabVpcVPCGW932EA6D0:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties:
+      InternetGatewayId:
+        Ref: LabVpcIGW82336A21
+      VpcId:
+        Ref: LabVpc17F821B7
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/LabVpc/VPCGW
+  LabVpcRestrictDefaultSecurityGroupCustomResourceFAD7D4FE:
+    Type: Custom::VpcRestrictDefaultSG
+    Properties:
+      ServiceToken:
+        Fn::GetAtt:
+          - CustomVpcRestrictDefaultSGCustomResourceProviderHandlerDC833E5E
+          - Arn
+      DefaultSecurityGroupId:
+        Fn::GetAtt:
+          - LabVpc17F821B7
+          - DefaultSecurityGroup
+      Account: "606075279047"
+    UpdateReplacePolicy: Delete
+    DeletionPolicy: Delete
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/LabVpc/RestrictDefaultSecurityGroupCustomResource/Default
+  LabVpcS3Endpoint12235CBB:
+    Type: AWS::EC2::VPCEndpoint
+    Properties:
+      RouteTableIds:
+        - Ref: LabVpcAppSubnet1RouteTable1D75BF7D
+        - Ref: LabVpcAppSubnet2RouteTableD0A16EB5
+      ServiceName:
+        Fn::Join:
+          - ""
+          - - com.amazonaws.
+            - Ref: AWS::Region
+            - .s3
+      Tags:
+        - Key: Name
+          Value: VpcNginxAlbStack/LabVpc
+      VpcEndpointType: Gateway
+      VpcId:
+        Ref: LabVpc17F821B7
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/LabVpc/S3Endpoint/Resource
+  CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Action: sts:AssumeRole
+            Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+      ManagedPolicyArns:
+        - Fn::Sub: arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: Inline
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action:
+                  - ec2:AuthorizeSecurityGroupIngress
+                  - ec2:AuthorizeSecurityGroupEgress
+                  - ec2:RevokeSecurityGroupIngress
+                  - ec2:RevokeSecurityGroupEgress
+                Resource:
+                  - Fn::Join:
+                      - ""
+                      - - arn:aws:ec2:ap-south-1:606075279047:security-group/
+                        - Fn::GetAtt:
+                            - LabVpc17F821B7
+                            - DefaultSecurityGroup
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/Custom::VpcRestrictDefaultSGCustomResourceProvider/Role
+  CustomVpcRestrictDefaultSGCustomResourceProviderHandlerDC833E5E:
+    Type: AWS::Lambda::Function
+    Properties:
+      Code:
+        S3Bucket: cdk-hnb659fds-assets-606075279047-ap-south-1
+        S3Key: 02b51ab524e7bcf8f477de3e71e5f9a72e448301b26ba62e9e75a14f9c55a093.zip
+      Timeout: 900
+      MemorySize: 128
+      Handler: __entrypoint__.handler
+      Role:
+        Fn::GetAtt:
+          - CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0
+          - Arn
+      Runtime: nodejs24.x
+      Description: Lambda function for removing all inbound/outbound rules from the VPC default security group
+    DependsOn:
+      - CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/Custom::VpcRestrictDefaultSGCustomResourceProvider/Handler
+      aws:asset:path: asset.02b51ab524e7bcf8f477de3e71e5f9a72e448301b26ba62e9e75a14f9c55a093
+      aws:asset:property: Code
+  AlbSecurityGroup86A59E99:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Public HTTP in; Nginx HTTP out
+      SecurityGroupIngress:
+        - CidrIp: 0.0.0.0/0
+          Description: Visitors to ALB
+          FromPort: 80
+          IpProtocol: tcp
+          ToPort: 80
+      VpcId:
+        Ref: LabVpc17F821B7
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/AlbSecurityGroup/Resource
+  AlbSecurityGrouptoVpcNginxAlbStackAppSecurityGroup3073653D80E867AC53:
+    Type: AWS::EC2::SecurityGroupEgress
+    Properties:
+      Description: Forward HTTP to private Nginx
+      DestinationSecurityGroupId:
+        Fn::GetAtt:
+          - AppSecurityGroupC396D536
+          - GroupId
+      FromPort: 80
+      GroupId:
+        Fn::GetAtt:
+          - AlbSecurityGroup86A59E99
+          - GroupId
+      IpProtocol: tcp
+      ToPort: 80
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/AlbSecurityGroup/to VpcNginxAlbStackAppSecurityGroup3073653D:80
+  AppSecurityGroupC396D536:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: HTTP only from ALB; SSH only from jump host
+      SecurityGroupEgress:
+        - CidrIp: 0.0.0.0/0
+          Description: Allow all outbound traffic by default
+          IpProtocol: "-1"
+      VpcId:
+        Ref: LabVpc17F821B7
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/AppSecurityGroup/Resource
+  AppSecurityGroupfromVpcNginxAlbStackAlbSecurityGroup72835BCC803598F5FB:
+    Type: AWS::EC2::SecurityGroupIngress
+    Properties:
+      Description: Only ALB can reach Nginx
+      FromPort: 80
+      GroupId:
+        Fn::GetAtt:
+          - AppSecurityGroupC396D536
+          - GroupId
+      IpProtocol: tcp
+      SourceSecurityGroupId:
+        Fn::GetAtt:
+          - AlbSecurityGroup86A59E99
+          - GroupId
+      ToPort: 80
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/AppSecurityGroup/from VpcNginxAlbStackAlbSecurityGroup72835BCC:80
+  AppSecurityGroupfromVpcNginxAlbStackJumpSecurityGroupAE388AA922793B5033:
+    Type: AWS::EC2::SecurityGroupIngress
+    Properties:
+      Description: SSH via jump host
+      FromPort: 22
+      GroupId:
+        Fn::GetAtt:
+          - AppSecurityGroupC396D536
+          - GroupId
+      IpProtocol: tcp
+      SourceSecurityGroupId:
+        Fn::GetAtt:
+          - JumpSecurityGroup84E31BC5
+          - GroupId
+      ToPort: 22
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/AppSecurityGroup/from VpcNginxAlbStackJumpSecurityGroupAE388AA9:22
+  JumpSecurityGroup84E31BC5:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: SSH from one public IPv4 address
+      SecurityGroupIngress:
+        - CidrIp: 49.36.32.192/32
+          Description: Your IP only
+          FromPort: 22
+          IpProtocol: tcp
+          ToPort: 22
+      VpcId:
+        Ref: LabVpc17F821B7
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/JumpSecurityGroup/Resource
+  JumpSecurityGrouptoVpcNginxAlbStackAppSecurityGroup3073653D22D91D70E6:
+    Type: AWS::EC2::SecurityGroupEgress
+    Properties:
+      Description: SSH to private instances
+      DestinationSecurityGroupId:
+        Fn::GetAtt:
+          - AppSecurityGroupC396D536
+          - GroupId
+      FromPort: 22
+      GroupId:
+        Fn::GetAtt:
+          - JumpSecurityGroup84E31BC5
+          - GroupId
+      IpProtocol: tcp
+      ToPort: 22
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/JumpSecurityGroup/to VpcNginxAlbStackAppSecurityGroup3073653D:22
+  LabKeyPair843C1065:
+    Type: AWS::EC2::KeyPair
+    Properties:
+      KeyFormat: pem
+      KeyName: VpcNginxAlbStackLabKeyPair239ED2FD
+      KeyType: ed25519
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/LabKeyPair/Resource
+  JumpRole4CF6A05D:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Statement:
+          - Action: sts:AssumeRole
+            Effect: Allow
+            Principal:
+              Service: ec2.amazonaws.com
+        Version: "2012-10-17"
+      Description: Jump host has no permissions to read the private page bucket
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/JumpRole/Resource
+  JumpHostInstanceProfile40C7A7EC:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles:
+        - Ref: JumpRole4CF6A05D
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/JumpHost/InstanceProfile
+  JumpHost776BA927:
+    Type: AWS::EC2::Instance
+    Properties:
+      AvailabilityZone: ap-south-1a
+      IamInstanceProfile:
+        Ref: JumpHostInstanceProfile40C7A7EC
+      ImageId:
+        Ref: SsmParameterValueawsserviceamiamazonlinuxlatestal2023amikernel61x8664C96584B6F00A464EAD1953AFF4B05118Parameter
+      InstanceType: t3.micro
+      KeyName:
+        Ref: LabKeyPair843C1065
+      LaunchTemplate:
+        LaunchTemplateName: VpcNginxAlbStackJumpHostLaunchTemplate8F6FA301
+        Version:
+          Fn::GetAtt:
+            - JumpHostLaunchTemplate8697514F
+            - LatestVersionNumber
+      NetworkInterfaces:
+        - AssociatePublicIpAddress: true
+          DeviceIndex: "0"
+          GroupSet:
+            - Fn::GetAtt:
+                - JumpSecurityGroup84E31BC5
+                - GroupId
+          SubnetId:
+            Ref: LabVpcPublicSubnet1SubnetBE5AC483
+      Tags:
+        - Key: Name
+          Value: VpcNginxAlbStack/JumpHost
+      UserData:
+        Fn::Base64: "#!/bin/bash"
+    DependsOn:
+      - JumpRole4CF6A05D
+      - LabVpcPublicSubnet1DefaultRouteD07C003C
+      - LabVpcPublicSubnet1RouteTableAssociationFE601F86
+      - LabVpcPublicSubnet2DefaultRouteC6E99F9A
+      - LabVpcPublicSubnet2RouteTableAssociationD6683741
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/JumpHost/Resource
+  JumpHostLaunchTemplate8697514F:
+    Type: AWS::EC2::LaunchTemplate
+    Properties:
+      LaunchTemplateData:
+        MetadataOptions:
+          HttpTokens: required
+      LaunchTemplateName: VpcNginxAlbStackJumpHostLaunchTemplate8F6FA301
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/JumpHost/LaunchTemplate
+  PageBucket5D37958D:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      Tags:
+        - Key: aws-cdk:auto-delete-objects
+          Value: "true"
+        - Key: aws-cdk:cr-owned:026a0b00
+          Value: "true"
+    UpdateReplacePolicy: Delete
+    DeletionPolicy: Delete
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/PageBucket/Resource
+  PageBucketPolicy911455AF:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket:
+        Ref: PageBucket5D37958D
+      PolicyDocument:
+        Statement:
+          - Action: s3:*
+            Condition:
+              Bool:
+                aws:SecureTransport: "false"
+            Effect: Deny
+            Principal:
+              AWS: "*"
+            Resource:
+              - Fn::GetAtt:
+                  - PageBucket5D37958D
+                  - Arn
+              - Fn::Join:
+                  - ""
+                  - - Fn::GetAtt:
+                        - PageBucket5D37958D
+                        - Arn
+                    - /*
+          - Action:
+              - s3:DeleteObject*
+              - s3:GetBucket*
+              - s3:List*
+              - s3:PutBucketPolicy
+            Effect: Allow
+            Principal:
+              AWS:
+                Fn::GetAtt:
+                  - CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092
+                  - Arn
+            Resource:
+              - Fn::GetAtt:
+                  - PageBucket5D37958D
+                  - Arn
+              - Fn::Join:
+                  - ""
+                  - - Fn::GetAtt:
+                        - PageBucket5D37958D
+                        - Arn
+                    - /*
+        Version: "2012-10-17"
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/PageBucket/Policy/Resource
+  PageBucketAutoDeleteObjectsCustomResource4AAC33F7:
+    Type: Custom::S3AutoDeleteObjects
+    Properties:
+      ServiceToken:
+        Fn::GetAtt:
+          - CustomS3AutoDeleteObjectsCustomResourceProviderHandler9D90184F
+          - Arn
+      BucketName:
+        Ref: PageBucket5D37958D
+    DependsOn:
+      - PageBucketPolicy911455AF
+    UpdateReplacePolicy: Delete
+    DeletionPolicy: Delete
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/PageBucket/AutoDeleteObjectsCustomResource/Default
+  CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Action: sts:AssumeRole
+            Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+      ManagedPolicyArns:
+        - Fn::Sub: arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/Custom::S3AutoDeleteObjectsCustomResourceProvider/Role
+  CustomS3AutoDeleteObjectsCustomResourceProviderHandler9D90184F:
+    Type: AWS::Lambda::Function
+    Properties:
+      Code:
+        S3Bucket: cdk-hnb659fds-assets-606075279047-ap-south-1
+        S3Key: faa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6.zip
+      Timeout: 900
+      MemorySize: 128
+      Handler: index.handler
+      Role:
+        Fn::GetAtt:
+          - CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092
+          - Arn
+      Runtime: nodejs24.x
+      Description:
+        Fn::Join:
+          - ""
+          - - "Lambda function for auto-deleting objects in "
+            - Ref: PageBucket5D37958D
+            - " S3 bucket."
+    DependsOn:
+      - CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/Custom::S3AutoDeleteObjectsCustomResourceProvider/Handler
+      aws:asset:path: asset.faa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6
+      aws:asset:property: Code
+  PageDeploymentAwsCliLayer19ADC84D:
+    Type: AWS::Lambda::LayerVersion
+    Properties:
+      Content:
+        S3Bucket: cdk-hnb659fds-assets-606075279047-ap-south-1
+        S3Key: 98f62bef9320f8c0a0a7be21d7c746f069131f196f51ffe3008a6bb730b368ec.zip
+      Description: /opt/awscli/aws
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/PageDeployment/AwsCliLayer/Resource
+      aws:asset:path: asset.98f62bef9320f8c0a0a7be21d7c746f069131f196f51ffe3008a6bb730b368ec.zip
+      aws:asset:is-bundled: false
+      aws:asset:property: Content
+  PageDeploymentCustomResourceE8036805:
+    Type: Custom::CDKBucketDeployment
+    Properties:
+      ServiceToken:
+        Fn::GetAtt:
+          - CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C81C01536
+          - Arn
+      SourceBucketNames:
+        - cdk-hnb659fds-assets-606075279047-ap-south-1
+      SourceObjectKeys:
+        - 6b11620515de6489048618a821e08d6e03c4b7dcb3790827e4a92bb4e2a98b54.zip
+      SourceMarkers:
+        - {}
+      DestinationBucketName:
+        Ref: PageBucket5D37958D
+      WaitForDistributionInvalidation: true
+      Prune: false
+      SystemMetadata:
+        content-type: text/html; charset=utf-8
+      OutputObjectKeys: true
+    UpdateReplacePolicy: Delete
+    DeletionPolicy: Delete
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/PageDeployment/CustomResource/Default
+  CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRole89A01265:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Statement:
+          - Action: sts:AssumeRole
+            Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+        Version: "2012-10-17"
+      ManagedPolicyArns:
+        - Fn::Join:
+            - ""
+            - - "arn:"
+              - Ref: AWS::Partition
+              - :iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/ServiceRole/Resource
+  CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRoleDefaultPolicy88902FDF:
+    Type: AWS::IAM::Policy
+    Properties:
+      PolicyDocument:
+        Statement:
+          - Action:
+              - s3:GetBucket*
+              - s3:GetObject*
+              - s3:List*
+            Effect: Allow
+            Resource:
+              - arn:aws:s3:::cdk-hnb659fds-assets-606075279047-ap-south-1
+              - arn:aws:s3:::cdk-hnb659fds-assets-606075279047-ap-south-1/*
+          - Action:
+              - s3:Abort*
+              - s3:DeleteObject*
+              - s3:GetBucket*
+              - s3:GetObject*
+              - s3:List*
+              - s3:PutObject
+              - s3:PutObjectLegalHold
+              - s3:PutObjectRetention
+              - s3:PutObjectTagging
+              - s3:PutObjectVersionTagging
+            Effect: Allow
+            Resource:
+              - Fn::GetAtt:
+                  - PageBucket5D37958D
+                  - Arn
+              - Fn::Join:
+                  - ""
+                  - - Fn::GetAtt:
+                        - PageBucket5D37958D
+                        - Arn
+                    - /*
+        Version: "2012-10-17"
+      PolicyName: CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRoleDefaultPolicy88902FDF
+      Roles:
+        - Ref: CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRole89A01265
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/ServiceRole/DefaultPolicy/Resource
+  CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C81C01536:
+    Type: AWS::Lambda::Function
+    Properties:
+      Architectures:
+        - arm64
+      Code:
+        S3Bucket: cdk-hnb659fds-assets-606075279047-ap-south-1
+        S3Key: 35328da138f26fbd9160297abc9a2522d93dbf75878cd5114a9c050419fc1ce0.zip
+      Environment:
+        Variables:
+          AWS_CA_BUNDLE: /etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem
+      Handler: index.handler
+      Layers:
+        - Ref: PageDeploymentAwsCliLayer19ADC84D
+      MemorySize: 1024
+      Role:
+        Fn::GetAtt:
+          - CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRole89A01265
+          - Arn
+      Runtime: python3.13
+      Timeout: 900
+    DependsOn:
+      - CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRoleDefaultPolicy88902FDF
+      - CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRole89A01265
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/Resource
+      aws:asset:path: asset.35328da138f26fbd9160297abc9a2522d93dbf75878cd5114a9c050419fc1ce0
+      aws:asset:is-bundled: false
+      aws:asset:property: Code
+  CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CLogGroup817B64E9:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName:
+        Fn::Join:
+          - ""
+          - - /aws/lambda/
+            - Ref: CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C81C01536
+      RetentionInDays: 731
+    UpdateReplacePolicy: Retain
+    DeletionPolicy: Retain
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/LogGroup/Resource
+  AppInstanceRoleC467FFEA:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Statement:
+          - Action: sts:AssumeRole
+            Effect: Allow
+            Principal:
+              Service: ec2.amazonaws.com
+        Version: "2012-10-17"
+      Description: Allows Nginx EC2 instances to read only the HTML object
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/AppInstanceRole/Resource
+  AppInstanceRoleDefaultPolicyEAB6BCBD:
+    Type: AWS::IAM::Policy
+    Properties:
+      PolicyDocument:
+        Statement:
+          - Action: s3:GetObject
+            Effect: Allow
+            Resource:
+              Fn::Join:
+                - ""
+                - - Fn::GetAtt:
+                      - PageBucket5D37958D
+                      - Arn
+                  - /index.html
+        Version: "2012-10-17"
+      PolicyName: AppInstanceRoleDefaultPolicyEAB6BCBD
+      Roles:
+        - Ref: AppInstanceRoleC467FFEA
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/AppInstanceRole/DefaultPolicy/Resource
+  AppLaunchTemplateProfile27A2338E:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles:
+        - Ref: AppInstanceRoleC467FFEA
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/AppLaunchTemplate/Profile
+  AppLaunchTemplate45228B4A:
+    Type: AWS::EC2::LaunchTemplate
+    Properties:
+      LaunchTemplateData:
+        IamInstanceProfile:
+          Arn:
+            Fn::GetAtt:
+              - AppLaunchTemplateProfile27A2338E
+              - Arn
+        ImageId:
+          Ref: SsmParameterValueawsserviceamiamazonlinuxlatestal2023amikernel61x8664C96584B6F00A464EAD1953AFF4B05118Parameter
+        InstanceType: t3.micro
+        KeyName:
+          Ref: LabKeyPair843C1065
+        MetadataOptions:
+          HttpTokens: required
+        NetworkInterfaces:
+          - AssociatePublicIpAddress: false
+            DeviceIndex: 0
+            Groups:
+              - Fn::GetAtt:
+                  - AppSecurityGroupC396D536
+                  - GroupId
+        TagSpecifications:
+          - ResourceType: instance
+            Tags:
+              - Key: Name
+                Value: VpcNginxAlbStack/AppLaunchTemplate
+          - ResourceType: volume
+            Tags:
+              - Key: Name
+                Value: VpcNginxAlbStack/AppLaunchTemplate
+        UserData:
+          Fn::Base64:
+            Fn::Join:
+              - ""
+              - - |-
+                  #!/bin/bash
+                  set -euxo pipefail
+                  dnf install -y nginx
+                  aws s3 cp s3://
+                - Ref: PageBucket5D37958D
+                - |-
+                  /index.html /usr/share/nginx/html/index.html --region ap-south-1
+                  systemctl enable --now nginx
+      TagSpecifications:
+        - ResourceType: launch-template
+          Tags:
+            - Key: Name
+              Value: VpcNginxAlbStack/AppLaunchTemplate
+    DependsOn:
+      - AppInstanceRoleDefaultPolicyEAB6BCBD
+      - AppInstanceRoleC467FFEA
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/AppLaunchTemplate/Resource
+  AppAsgASGE6306ECF:
+    Type: AWS::AutoScaling::AutoScalingGroup
+    Properties:
+      HealthCheckGracePeriod: 300
+      HealthCheckType: ELB
+      LaunchTemplate:
+        LaunchTemplateId:
+          Ref: AppLaunchTemplate45228B4A
+        Version:
+          Fn::GetAtt:
+            - AppLaunchTemplate45228B4A
+            - LatestVersionNumber
+      MaxSize: "4"
+      MinSize: "2"
+      TargetGroupARNs:
+        - Ref: PublicAlbHttpListenerNginxTargetsGroupD4019ABD
+      VPCZoneIdentifier:
+        - Ref: LabVpcAppSubnet1Subnet0940EC33
+        - Ref: LabVpcAppSubnet2Subnet2C75953A
+    DependsOn:
+      - LabVpcS3Endpoint12235CBB
+      - PageDeploymentAwsCliLayer19ADC84D
+      - PageDeploymentCustomResourceE8036805
+    UpdatePolicy:
+      AutoScalingScheduledAction:
+        IgnoreUnmodifiedGroupSizeProperties: true
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/AppAsg/ASG
+  AppAsgScalingPolicyCpuScaling79CCE53D:
+    Type: AWS::AutoScaling::ScalingPolicy
+    Properties:
+      AutoScalingGroupName:
+        Ref: AppAsgASGE6306ECF
+      EstimatedInstanceWarmup: 180
+      PolicyType: TargetTrackingScaling
+      TargetTrackingConfiguration:
+        PredefinedMetricSpecification:
+          PredefinedMetricType: ASGAverageCPUUtilization
+        TargetValue: 60
+    DependsOn:
+      - LabVpcS3Endpoint12235CBB
+      - PageDeploymentAwsCliLayer19ADC84D
+      - PageDeploymentCustomResourceE8036805
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/AppAsg/ScalingPolicyCpuScaling/Resource
+  PublicAlb84330974:
+    Type: AWS::ElasticLoadBalancingV2::LoadBalancer
+    Properties:
+      LoadBalancerAttributes:
+        - Key: deletion_protection.enabled
+          Value: "false"
+      Scheme: internet-facing
+      SecurityGroups:
+        - Fn::GetAtt:
+            - AlbSecurityGroup86A59E99
+            - GroupId
+      Subnets:
+        - Ref: LabVpcPublicSubnet1SubnetBE5AC483
+        - Ref: LabVpcPublicSubnet2Subnet17E729C0
+      Type: application
+    DependsOn:
+      - LabVpcPublicSubnet1DefaultRouteD07C003C
+      - LabVpcPublicSubnet1RouteTableAssociationFE601F86
+      - LabVpcPublicSubnet2DefaultRouteC6E99F9A
+      - LabVpcPublicSubnet2RouteTableAssociationD6683741
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/PublicAlb/Resource
+  PublicAlbHttpListener347FBA68:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Properties:
+      DefaultActions:
+        - TargetGroupArn:
+            Ref: PublicAlbHttpListenerNginxTargetsGroupD4019ABD
+          Type: forward
+      LoadBalancerArn:
+        Ref: PublicAlb84330974
+      Port: 80
+      Protocol: HTTP
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/PublicAlb/HttpListener/Resource
+  PublicAlbHttpListenerNginxTargetsGroupD4019ABD:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Properties:
+      HealthCheckPath: /
+      Matcher:
+        HttpCode: "200"
+      Port: 80
+      Protocol: HTTP
+      TargetGroupAttributes:
+        - Key: stickiness.enabled
+          Value: "false"
+      TargetType: instance
+      VpcId:
+        Ref: LabVpc17F821B7
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/PublicAlb/HttpListener/NginxTargetsGroup/Resource
+  CDKMetadata:
+    Type: AWS::CDK::Metadata
+    Properties:
+      Analytics: v2:deflate64:H4sIAAAAAAAA/9VYS2/bOBD+LdWxYLWFA3SB3BQnWxibNkYc5LBGEIypicyaIlU+lKqC//uCL1mO06Bos4D3YEicN4czH0ee5JM/3+fv38CjfkfLzTvOVnm/MEA3BB71fY90kve3DV32GWuKslSoNersNHubkayGb8X3tBBgPoLBR+gSRduVQDOV4oFVVoFhUmSnyz4TUOOeyE3XOMLcrjijGckoK9Un0BsvtCUvaCjWgsEDlbvtHZk+iNv5lASjC6+17DNogXFYMc5M948UyWrb0FkZ352pMy7pZthlE4zMmitxCVbQdXZqlEWSsab9MH0iDlqzSsya9kNM15WYKoy7j/s5iih8IGX5eTi37HSZvc3ujibA44gilFIoIPd2La3BG1hx3NF3tEJrSZk3MAi7l4vZ3D12ySaxdl+9Mh+A6yPI+e+FcTyRHEkYoQpnwqASONRQwLi4KowBuq5RGBIptw29EGUjmXAF1jY0YSiqllHMTkfIuk3Qqj1GPwuzI1xNdskCqVXMdB+VtM2eF+BcPhacX1mzklaUQwpK1FSxZj/LZTkTldv7teXoQ6AgZoIzgYESmphKIZA61XTLWMG+Woxn4UtnALGyvBibdOI/xSbOl5fZ7eangj708Kt84nP1JIajzmiAyXE1HBCC7gE5hkn+xm4OTC1jscclmQltQFDcK662iXe6dlX83Bix9X3lwRhTN8b2Gm6EaDkqhtalayZwVkM1TBzjWCNtE2KLKyV5Elb41TKFs7rU7ST4Sa0bfLn3AAk3WDccDJL9pZu0Xj8uq1Gdg4Ed4vwgM7Gint3HljCo8/5achclaG1rLM86dwKNYoKyBnhBqbTC7PzYGp1CQUfV+XzB/oa9GgRUWM4lZ5RhgLAxrSuUSKNhqOMbOU8ugoTTiVwPpKFTBt7QAi8yX7b72gnz3p46+S+2dhdmmTDypEqeK/nAOJIgGrAg2riR1zIBxMj0IbksFwYMuktL7+3hkPxa9v1eQsxbok/y/szSjZ/AVu5KDg1RUOq7wZ8JCqq6lPrFyf2n4nPx8eLccx6korhYXCZIUVjLdpd3d25Gyc6drDXyHDkavFp9QWr0GB2GGGr2jTk34+8x9yGmT3LP0nkQLQ6sbe9IYMXz6LOVX8ay33kZ+D/rKyiMEjm4OgON/uDj785l9L4vseGyc7LRwvlAIKA1Gp0X7rElHOpVCXnvQbFDdYtKu9F5wUTF0UjxlxW+D5Z9Zi1LAxcoumYGqbEqARx36jqevTuZlikpnMtBwLmaW9VInZQMq1FacwiXNdZSdQv2PRGwWWONCvjCSAUVjljPX0qHEJ2Irml0pw3WKTJZjTGcyjKZXoMoOQ5wboULeNz/n9BA6WF9uTe3HLJiH4/y+StJ/N8n7GK8pV1iAvNyvP3QMilfW8JlpfP+Mrpe9kMUn4cR2mskiS1xHa8pcCaqvHcNuwiLw1H5pWkmzd7udMZzQko8E1NogDLT7f6VeUJZI3Cznq6RbvQuGREyi6bhjPqPjRtQFZqY2lESnsZOguCNArphooqsABN+uhsTtgQ5aMMol1CugIOgTFTtJO9Hni8llGeeh2o4lZDNHYOMFZg2KHbCZE8pMsnze3Mio+V2S65RS6vccGa1kXVaLp8a/oHcXMmWlagcHBKPbAsDFROVv2pAQY0GVQS7e99k9/CoKWd58ainnPnCS3PvlTWNNVsiZIn5F/1HO5nkk5N88uaLZuxdrOn8Ojz/BRtJUfbAEwAA
+    Metadata:
+      aws:cdk:path: VpcNginxAlbStack/CDKMetadata/Default
+Parameters:
+  SsmParameterValueawsserviceamiamazonlinuxlatestal2023amikernel61x8664C96584B6F00A464EAD1953AFF4B05118Parameter:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-6.1-x86_64
+  BootstrapVersion:
+    Type: AWS::SSM::Parameter::Value<String>
+    Default: /cdk-bootstrap/hnb659fds/version
+    Description: Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]
+Outputs:
+  ApplicationUrl:
+    Description: Open this URL in your browser
+    Value:
+      Fn::Join:
+        - ""
+        - - http://
+          - Fn::GetAtt:
+              - PublicAlb84330974
+              - DNSName
+          - /
+  AlbDnsName:
+    Description: Internet-facing ALB DNS
+    Value:
+      Fn::GetAtt:
+        - PublicAlb84330974
+        - DNSName
+  AlbArn:
+    Description: Application load balancer ARN
+    Value:
+      Ref: PublicAlb84330974
+  TargetGroupArn:
+    Description: ASG target group ARN
+    Value:
+      Ref: PublicAlbHttpListenerNginxTargetsGroupD4019ABD
+  AsgName:
+    Description: Lookup runtime instance IDs and private IPs
+    Value:
+      Ref: AppAsgASGE6306ECF
+  LaunchTemplateId:
+    Description: EC2 launch template created in this stack
+    Value:
+      Ref: AppLaunchTemplate45228B4A
+  VpcId:
+    Description: VPC ID
+    Value:
+      Ref: LabVpc17F821B7
+  DefaultNaclId:
+    Description: Default allow-all NACL on all four subnets
+    Value:
+      Fn::GetAtt:
+        - LabVpc17F821B7
+        - DefaultNetworkAcl
+  InternetGatewayId:
+    Description: Public subnet default route
+    Value:
+      Ref: LabVpcIGW82336A21
+  NatGatewayId:
+    Description: Private subnet default route for package downloads
+    Value:
+      Ref: LabVpcPublicSubnet1NATGateway629C5A67
+  PublicSubnetIds:
+    Description: ALB, NAT and jump host
+    Value:
+      Fn::Join:
+        - ","
+        - - Ref: LabVpcPublicSubnet1SubnetBE5AC483
+          - Ref: LabVpcPublicSubnet2Subnet17E729C0
+  PrivateSubnetIds:
+    Description: Private ASG instances
+    Value:
+      Fn::Join:
+        - ","
+        - - Ref: LabVpcAppSubnet1Subnet0940EC33
+          - Ref: LabVpcAppSubnet2Subnet2C75953A
+  PublicRouteTableIds:
+    Description: Public subnet routing
+    Value:
+      Fn::Join:
+        - ","
+        - - Ref: LabVpcPublicSubnet1RouteTable5D022469
+          - Ref: LabVpcPublicSubnet2RouteTableA796C712
+  PrivateRouteTableIds:
+    Description: Private subnet routing
+    Value:
+      Fn::Join:
+        - ","
+        - - Ref: LabVpcAppSubnet1RouteTable1D75BF7D
+          - Ref: LabVpcAppSubnet2RouteTableD0A16EB5
+  S3EndpointId:
+    Description: S3 route in private subnet route tables
+    Value:
+      Ref: LabVpcS3Endpoint12235CBB
+  JumpHostId:
+    Description: Public SSH jump host
+    Value:
+      Ref: JumpHost776BA927
+  JumpHostPublicIp:
+    Description: Public SSH address
+    Value:
+      Fn::GetAtt:
+        - JumpHost776BA927
+        - PublicIp
+  KeyPairName:
+    Description: EC2 SSH key pair name
+    Value:
+      Ref: LabKeyPair843C1065
+  KeyPairSsmParameter:
+    Description: Retrieve with SSM and --with-decryption
+    Value:
+      Fn::Join:
+        - ""
+        - - /ec2/keypair/
+          - Fn::GetAtt:
+              - LabKeyPair843C1065
+              - KeyPairId
+  PageBucketName:
+    Description: Private S3 content bucket
+    Value:
+      Ref: PageBucket5D37958D
+  PageObjectKey:
+    Description: HTML object downloaded at instance launch
+    Value: index.html
+  AppRoleArn:
+    Description: Least privilege instance role
+    Value:
+      Fn::GetAtt:
+        - AppInstanceRoleC467FFEA
+        - Arn
+  JumpRoleArn:
+    Description: Jump host role without S3 access
+    Value:
+      Fn::GetAtt:
+        - JumpRole4CF6A05D
+        - Arn
+  AlbSecurityGroupId:
+    Description: Inbound HTTP from internet
+    Value:
+      Fn::GetAtt:
+        - AlbSecurityGroup86A59E99
+        - GroupId
+  AppSecurityGroupId:
+    Description: Inbound HTTP from ALB and SSH from jump
+    Value:
+      Fn::GetAtt:
+        - AppSecurityGroupC396D536
+        - GroupId
+  JumpSecurityGroupId:
+    Description: Inbound SSH from sshCidr
+    Value:
+      Fn::GetAtt:
+        - JumpSecurityGroup84E31BC5
+        - GroupId
+  SshAllowedCidr:
+    Description: Your IPv4 /32 allowed to SSH
+    Value: 49.36.32.192/32
+
+1 feature flags are not configured. Run 'cdk flags --unstable=flags' to learn more.
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·VPC_CDKon  master [✘!?] 
+➜ npx cdk --app "npx ts-node --prefer-ts-exts bin/vpc_cdk.ts" \
+  -c sshCidr="${MY_IP}/32" diff VpcNginxAlbStack
+start: Building VpcNginxAlbStack Template
+success: Built VpcNginxAlbStack Template
+start: Publishing VpcNginxAlbStack Template (606075279047-ap-south-1-13d9cd72)
+success: Published VpcNginxAlbStack Template (606075279047-ap-south-1-13d9cd72)
+Hold on while we create a read-only change set to get a diff with accurate replacement information (use --method=template to use a less accurate but faster template-only diff)
+
+Stack VpcNginxAlbStack (aws://606075279047/ap-south-1)
+IAM Statement Changes
+┌───┬─────────────────────────────────────────────┬────────┬─────────────────────────────────────────────┬─────────────────────────────────────────────┬────────────────────────────────────────────────┐
+│   │ Resource                                    │ Effect │ Action                                      │ Principal                                   │ Condition                                      │
+├───┼─────────────────────────────────────────────┼────────┼─────────────────────────────────────────────┼─────────────────────────────────────────────┼────────────────────────────────────────────────┤
+│ + │ ${AppInstanceRole.Arn}                      │ Allow  │ sts:AssumeRole                              │ Service:ec2.amazonaws.com                   │                                                │
+├───┼─────────────────────────────────────────────┼────────┼─────────────────────────────────────────────┼─────────────────────────────────────────────┼────────────────────────────────────────────────┤
+│ + │ ${Custom::CDKBucketDeployment8693BB64968944 │ Allow  │ sts:AssumeRole                              │ Service:lambda.amazonaws.com                │                                                │
+│   │ B69AAFB0CC9EB8756C/ServiceRole.Arn}         │        │                                             │                                             │                                                │
+├───┼─────────────────────────────────────────────┼────────┼─────────────────────────────────────────────┼─────────────────────────────────────────────┼────────────────────────────────────────────────┤
+│ + │ ${Custom::S3AutoDeleteObjectsCustomResource │ Allow  │ sts:AssumeRole                              │ Service:lambda.amazonaws.com                │                                                │
+│   │ Provider/Role.Arn}                          │        │                                             │                                             │                                                │
+├───┼─────────────────────────────────────────────┼────────┼─────────────────────────────────────────────┼─────────────────────────────────────────────┼────────────────────────────────────────────────┤
+│ + │ ${Custom::VpcRestrictDefaultSGCustomResourc │ Allow  │ sts:AssumeRole                              │ Service:lambda.amazonaws.com                │                                                │
+│   │ eProvider/Role.Arn}                         │        │                                             │                                             │                                                │
+├───┼─────────────────────────────────────────────┼────────┼─────────────────────────────────────────────┼─────────────────────────────────────────────┼────────────────────────────────────────────────┤
+│ + │ ${JumpRole.Arn}                             │ Allow  │ sts:AssumeRole                              │ Service:ec2.amazonaws.com                   │                                                │
+├───┼─────────────────────────────────────────────┼────────┼─────────────────────────────────────────────┼─────────────────────────────────────────────┼────────────────────────────────────────────────┤
+│ + │ ${PageBucket.Arn}                           │ Deny   │ s3:*                                        │ AWS:*                                       │ "Bool": {                                      │
+│   │ ${PageBucket.Arn}/*                         │        │                                             │                                             │   "aws:SecureTransport": "false"               │
+│   │                                             │        │                                             │                                             │ }                                              │
+│ + │ ${PageBucket.Arn}                           │ Allow  │ s3:DeleteObject*                            │ AWS:${Custom::S3AutoDeleteObjectsCustomReso │                                                │
+│   │ ${PageBucket.Arn}/*                         │        │ s3:GetBucket*                               │ urceProvider/Role.Arn}                      │                                                │
+│   │                                             │        │ s3:List*                                    │                                             │                                                │
+│   │                                             │        │ s3:PutBucketPolicy                          │                                             │                                                │
+│ + │ ${PageBucket.Arn}                           │ Allow  │ s3:Abort*                                   │ AWS:${Custom::CDKBucketDeployment8693BB6496 │                                                │
+│   │ ${PageBucket.Arn}/*                         │        │ s3:DeleteObject*                            │ 8944B69AAFB0CC9EB8756C/ServiceRole}         │                                                │
+│   │                                             │        │ s3:GetBucket*                               │                                             │                                                │
+│   │                                             │        │ s3:GetObject*                               │                                             │                                                │
+│   │                                             │        │ s3:List*                                    │                                             │                                                │
+│   │                                             │        │ s3:PutObject                                │                                             │                                                │
+│   │                                             │        │ s3:PutObjectLegalHold                       │                                             │                                                │
+│   │                                             │        │ s3:PutObjectRetention                       │                                             │                                                │
+│   │                                             │        │ s3:PutObjectTagging                         │                                             │                                                │
+│   │                                             │        │ s3:PutObjectVersionTagging                  │                                             │                                                │
+├───┼─────────────────────────────────────────────┼────────┼─────────────────────────────────────────────┼─────────────────────────────────────────────┼────────────────────────────────────────────────┤
+│ + │ ${PageBucket.Arn}/index.html                │ Allow  │ s3:GetObject                                │ AWS:${AppInstanceRole}                      │                                                │
+├───┼─────────────────────────────────────────────┼────────┼─────────────────────────────────────────────┼─────────────────────────────────────────────┼────────────────────────────────────────────────┤
+│ + │ arn:aws:ec2:ap-south-1:606075279047:securit │ Allow  │ ec2:AuthorizeSecurityGroupEgress            │ AWS:${Custom::VpcRestrictDefaultSGCustomRes │                                                │
+│   │ y-group/${LabVpc.DefaultSecurityGroup}      │        │ ec2:AuthorizeSecurityGroupIngress           │ ourceProvider/Role}                         │                                                │
+│   │                                             │        │ ec2:RevokeSecurityGroupEgress               │                                             │                                                │
+│   │                                             │        │ ec2:RevokeSecurityGroupIngress              │                                             │                                                │
+├───┼─────────────────────────────────────────────┼────────┼─────────────────────────────────────────────┼─────────────────────────────────────────────┼────────────────────────────────────────────────┤
+│ + │ arn:aws:s3:::cdk-hnb659fds-assets-606075279 │ Allow  │ s3:GetBucket*                               │ AWS:${Custom::CDKBucketDeployment8693BB6496 │                                                │
+│   │ 047-ap-south-1                              │        │ s3:GetObject*                               │ 8944B69AAFB0CC9EB8756C/ServiceRole}         │                                                │
+│   │ arn:aws:s3:::cdk-hnb659fds-assets-606075279 │        │ s3:List*                                    │                                             │                                                │
+│   │ 047-ap-south-1/*                            │        │                                             │                                             │                                                │
+└───┴─────────────────────────────────────────────┴────────┴─────────────────────────────────────────────┴─────────────────────────────────────────────┴────────────────────────────────────────────────┘
+IAM Policy Changes
+┌───┬────────────────────────────────────────────────────────────────────────────┬──────────────────────────────────────────────────────────────────────────────────────────────┐
+│   │ Resource                                                                   │ Managed Policy ARN                                                                           │
+├───┼────────────────────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────┤
+│ + │ ${Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/ServiceRole} │ arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole               │
+├───┼────────────────────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────┤
+│ + │ ${Custom::S3AutoDeleteObjectsCustomResourceProvider/Role}                  │ {"Fn::Sub":"arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"} │
+├───┼────────────────────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────┤
+│ + │ ${Custom::VpcRestrictDefaultSGCustomResourceProvider/Role}                 │ {"Fn::Sub":"arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"} │
+└───┴────────────────────────────────────────────────────────────────────────────┴──────────────────────────────────────────────────────────────────────────────────────────────┘
+Security Group Changes
+┌───┬──────────────────────────────┬─────┬────────────┬──────────────────────────────┐
+│   │ Group                        │ Dir │ Protocol   │ Peer                         │
+├───┼──────────────────────────────┼─────┼────────────┼──────────────────────────────┤
+│ + │ ${AlbSecurityGroup.GroupId}  │ In  │ TCP 80     │ Everyone (IPv4)              │
+│ + │ ${AlbSecurityGroup.GroupId}  │ Out │ TCP 80     │ ${AppSecurityGroup.GroupId}  │
+├───┼──────────────────────────────┼─────┼────────────┼──────────────────────────────┤
+│ + │ ${AppSecurityGroup.GroupId}  │ In  │ TCP 80     │ ${AlbSecurityGroup.GroupId}  │
+│ + │ ${AppSecurityGroup.GroupId}  │ In  │ TCP 22     │ ${JumpSecurityGroup.GroupId} │
+│ + │ ${AppSecurityGroup.GroupId}  │ Out │ Everything │ Everyone (IPv4)              │
+├───┼──────────────────────────────┼─────┼────────────┼──────────────────────────────┤
+│ + │ ${JumpSecurityGroup.GroupId} │ In  │ TCP 22     │ 49.36.32.192/32              │
+│ + │ ${JumpSecurityGroup.GroupId} │ Out │ TCP 22     │ ${AppSecurityGroup.GroupId}  │
+└───┴──────────────────────────────┴─────┴────────────┴──────────────────────────────┘
+(NOTE: There may be security-related changes not in this list. See https://github.com/aws/aws-cdk/issues/1299)
+
+Parameters
+[+] Parameter SsmParameterValue:--aws--service--ami-amazon-linux-latest--al2023-ami-kernel-6.1-x86_64:C96584B6-F00A-464E-AD19-53AFF4B05118.Parameter SsmParameterValueawsserviceamiamazonlinuxlatestal2023amikernel61x8664C96584B6F00A464EAD1953AFF4B05118Parameter: {"Type":"AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>","Default":"/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-6.1-x86_64"}
+[+] Parameter BootstrapVersion BootstrapVersion: {"Type":"AWS::SSM::Parameter::Value<String>","Default":"/cdk-bootstrap/hnb659fds/version","Description":"Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"}
+
+Resources
+[+] AWS::EC2::VPC LabVpc LabVpc17F821B7
+[+] AWS::EC2::Subnet LabVpc/PublicSubnet1/Subnet LabVpcPublicSubnet1SubnetBE5AC483
+[+] AWS::EC2::RouteTable LabVpc/PublicSubnet1/RouteTable LabVpcPublicSubnet1RouteTable5D022469
+[+] AWS::EC2::SubnetRouteTableAssociation LabVpc/PublicSubnet1/RouteTableAssociation LabVpcPublicSubnet1RouteTableAssociationFE601F86
+[+] AWS::EC2::Route LabVpc/PublicSubnet1/DefaultRoute LabVpcPublicSubnet1DefaultRouteD07C003C
+[+] AWS::EC2::EIP LabVpc/PublicSubnet1/EIP LabVpcPublicSubnet1EIP720BC466
+[+] AWS::EC2::NatGateway LabVpc/PublicSubnet1/NATGateway LabVpcPublicSubnet1NATGateway629C5A67
+[+] AWS::EC2::Subnet LabVpc/PublicSubnet2/Subnet LabVpcPublicSubnet2Subnet17E729C0
+[+] AWS::EC2::RouteTable LabVpc/PublicSubnet2/RouteTable LabVpcPublicSubnet2RouteTableA796C712
+[+] AWS::EC2::SubnetRouteTableAssociation LabVpc/PublicSubnet2/RouteTableAssociation LabVpcPublicSubnet2RouteTableAssociationD6683741
+[+] AWS::EC2::Route LabVpc/PublicSubnet2/DefaultRoute LabVpcPublicSubnet2DefaultRouteC6E99F9A
+[+] AWS::EC2::Subnet LabVpc/AppSubnet1/Subnet LabVpcAppSubnet1Subnet0940EC33
+[+] AWS::EC2::RouteTable LabVpc/AppSubnet1/RouteTable LabVpcAppSubnet1RouteTable1D75BF7D
+[+] AWS::EC2::SubnetRouteTableAssociation LabVpc/AppSubnet1/RouteTableAssociation LabVpcAppSubnet1RouteTableAssociationF99A853A
+[+] AWS::EC2::Route LabVpc/AppSubnet1/DefaultRoute LabVpcAppSubnet1DefaultRoute9682E8B1
+[+] AWS::EC2::Subnet LabVpc/AppSubnet2/Subnet LabVpcAppSubnet2Subnet2C75953A
+[+] AWS::EC2::RouteTable LabVpc/AppSubnet2/RouteTable LabVpcAppSubnet2RouteTableD0A16EB5
+[+] AWS::EC2::SubnetRouteTableAssociation LabVpc/AppSubnet2/RouteTableAssociation LabVpcAppSubnet2RouteTableAssociationFDDF4E7E
+[+] AWS::EC2::Route LabVpc/AppSubnet2/DefaultRoute LabVpcAppSubnet2DefaultRoute9ED6D293
+[+] AWS::EC2::InternetGateway LabVpc/IGW LabVpcIGW82336A21
+[+] AWS::EC2::VPCGatewayAttachment LabVpc/VPCGW LabVpcVPCGW932EA6D0
+[+] Custom::VpcRestrictDefaultSG LabVpc/RestrictDefaultSecurityGroupCustomResource LabVpcRestrictDefaultSecurityGroupCustomResourceFAD7D4FE
+[+] AWS::EC2::VPCEndpoint LabVpc/S3Endpoint LabVpcS3Endpoint12235CBB
+[+] AWS::IAM::Role Custom::VpcRestrictDefaultSGCustomResourceProvider/Role CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0
+[+] AWS::Lambda::Function Custom::VpcRestrictDefaultSGCustomResourceProvider/Handler CustomVpcRestrictDefaultSGCustomResourceProviderHandlerDC833E5E
+[+] AWS::EC2::SecurityGroup AlbSecurityGroup AlbSecurityGroup86A59E99
+[+] AWS::EC2::SecurityGroupEgress AlbSecurityGroup/to VpcNginxAlbStackAppSecurityGroup3073653D:80 AlbSecurityGrouptoVpcNginxAlbStackAppSecurityGroup3073653D80E867AC53
+[+] AWS::EC2::SecurityGroup AppSecurityGroup AppSecurityGroupC396D536
+[+] AWS::EC2::SecurityGroupIngress AppSecurityGroup/from VpcNginxAlbStackAlbSecurityGroup72835BCC:80 AppSecurityGroupfromVpcNginxAlbStackAlbSecurityGroup72835BCC803598F5FB
+[+] AWS::EC2::SecurityGroupIngress AppSecurityGroup/from VpcNginxAlbStackJumpSecurityGroupAE388AA9:22 AppSecurityGroupfromVpcNginxAlbStackJumpSecurityGroupAE388AA922793B5033
+[+] AWS::EC2::SecurityGroup JumpSecurityGroup JumpSecurityGroup84E31BC5
+[+] AWS::EC2::SecurityGroupEgress JumpSecurityGroup/to VpcNginxAlbStackAppSecurityGroup3073653D:22 JumpSecurityGrouptoVpcNginxAlbStackAppSecurityGroup3073653D22D91D70E6
+[+] AWS::EC2::KeyPair LabKeyPair LabKeyPair843C1065
+[+] AWS::IAM::Role JumpRole JumpRole4CF6A05D
+[+] AWS::IAM::InstanceProfile JumpHost/InstanceProfile JumpHostInstanceProfile40C7A7EC
+[+] AWS::EC2::Instance JumpHost JumpHost776BA927
+[+] AWS::EC2::LaunchTemplate JumpHost/LaunchTemplate JumpHostLaunchTemplate8697514F
+[+] AWS::S3::Bucket PageBucket PageBucket5D37958D
+[+] AWS::S3::BucketPolicy PageBucket/Policy PageBucketPolicy911455AF
+[+] Custom::S3AutoDeleteObjects PageBucket/AutoDeleteObjectsCustomResource PageBucketAutoDeleteObjectsCustomResource4AAC33F7
+[+] AWS::IAM::Role Custom::S3AutoDeleteObjectsCustomResourceProvider/Role CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092
+[+] AWS::Lambda::Function Custom::S3AutoDeleteObjectsCustomResourceProvider/Handler CustomS3AutoDeleteObjectsCustomResourceProviderHandler9D90184F
+[+] AWS::Lambda::LayerVersion PageDeployment/AwsCliLayer PageDeploymentAwsCliLayer19ADC84D
+[+] Custom::CDKBucketDeployment PageDeployment/CustomResource PageDeploymentCustomResourceE8036805
+[+] AWS::IAM::Role Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/ServiceRole CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRole89A01265
+[+] AWS::IAM::Policy Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/ServiceRole/DefaultPolicy CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRoleDefaultPolicy88902FDF
+[+] AWS::Lambda::Function Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C81C01536
+[+] AWS::Logs::LogGroup Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/LogGroup CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CLogGroup817B64E9
+[+] AWS::IAM::Role AppInstanceRole AppInstanceRoleC467FFEA
+[+] AWS::IAM::Policy AppInstanceRole/DefaultPolicy AppInstanceRoleDefaultPolicyEAB6BCBD
+[+] AWS::IAM::InstanceProfile AppLaunchTemplate/Profile AppLaunchTemplateProfile27A2338E
+[+] AWS::EC2::LaunchTemplate AppLaunchTemplate AppLaunchTemplate45228B4A
+[+] AWS::AutoScaling::AutoScalingGroup AppAsg/ASG AppAsgASGE6306ECF
+[+] AWS::AutoScaling::ScalingPolicy AppAsg/ScalingPolicyCpuScaling AppAsgScalingPolicyCpuScaling79CCE53D
+[+] AWS::ElasticLoadBalancingV2::LoadBalancer PublicAlb PublicAlb84330974
+[+] AWS::ElasticLoadBalancingV2::Listener PublicAlb/HttpListener PublicAlbHttpListener347FBA68
+[+] AWS::ElasticLoadBalancingV2::TargetGroup PublicAlb/HttpListener/NginxTargetsGroup PublicAlbHttpListenerNginxTargetsGroupD4019ABD
+
+Outputs
+[+] Output ApplicationUrl ApplicationUrl: {"Description":"Open this URL in your browser","Value":{"Fn::Join":["",["http://",{"Fn::GetAtt":["PublicAlb84330974","DNSName"]},"/"]]}}
+[+] Output AlbDnsName AlbDnsName: {"Description":"Internet-facing ALB DNS","Value":{"Fn::GetAtt":["PublicAlb84330974","DNSName"]}}
+[+] Output AlbArn AlbArn: {"Description":"Application load balancer ARN","Value":{"Ref":"PublicAlb84330974"}}
+[+] Output TargetGroupArn TargetGroupArn: {"Description":"ASG target group ARN","Value":{"Ref":"PublicAlbHttpListenerNginxTargetsGroupD4019ABD"}}
+[+] Output AsgName AsgName: {"Description":"Lookup runtime instance IDs and private IPs","Value":{"Ref":"AppAsgASGE6306ECF"}}
+[+] Output LaunchTemplateId LaunchTemplateId: {"Description":"EC2 launch template created in this stack","Value":{"Ref":"AppLaunchTemplate45228B4A"}}
+[+] Output VpcId VpcId: {"Description":"VPC ID","Value":{"Ref":"LabVpc17F821B7"}}
+[+] Output DefaultNaclId DefaultNaclId: {"Description":"Default allow-all NACL on all four subnets","Value":{"Fn::GetAtt":["LabVpc17F821B7","DefaultNetworkAcl"]}}
+[+] Output InternetGatewayId InternetGatewayId: {"Description":"Public subnet default route","Value":{"Ref":"LabVpcIGW82336A21"}}
+[+] Output NatGatewayId NatGatewayId: {"Description":"Private subnet default route for package downloads","Value":{"Ref":"LabVpcPublicSubnet1NATGateway629C5A67"}}
+[+] Output PublicSubnetIds PublicSubnetIds: {"Description":"ALB, NAT and jump host","Value":{"Fn::Join":[",",[{"Ref":"LabVpcPublicSubnet1SubnetBE5AC483"},{"Ref":"LabVpcPublicSubnet2Subnet17E729C0"}]]}}
+[+] Output PrivateSubnetIds PrivateSubnetIds: {"Description":"Private ASG instances","Value":{"Fn::Join":[",",[{"Ref":"LabVpcAppSubnet1Subnet0940EC33"},{"Ref":"LabVpcAppSubnet2Subnet2C75953A"}]]}}
+[+] Output PublicRouteTableIds PublicRouteTableIds: {"Description":"Public subnet routing","Value":{"Fn::Join":[",",[{"Ref":"LabVpcPublicSubnet1RouteTable5D022469"},{"Ref":"LabVpcPublicSubnet2RouteTableA796C712"}]]}}
+[+] Output PrivateRouteTableIds PrivateRouteTableIds: {"Description":"Private subnet routing","Value":{"Fn::Join":[",",[{"Ref":"LabVpcAppSubnet1RouteTable1D75BF7D"},{"Ref":"LabVpcAppSubnet2RouteTableD0A16EB5"}]]}}
+[+] Output S3EndpointId S3EndpointId: {"Description":"S3 route in private subnet route tables","Value":{"Ref":"LabVpcS3Endpoint12235CBB"}}
+[+] Output JumpHostId JumpHostId: {"Description":"Public SSH jump host","Value":{"Ref":"JumpHost776BA927"}}
+[+] Output JumpHostPublicIp JumpHostPublicIp: {"Description":"Public SSH address","Value":{"Fn::GetAtt":["JumpHost776BA927","PublicIp"]}}
+[+] Output KeyPairName KeyPairName: {"Description":"EC2 SSH key pair name","Value":{"Ref":"LabKeyPair843C1065"}}
+[+] Output KeyPairSsmParameter KeyPairSsmParameter: {"Description":"Retrieve with SSM and --with-decryption","Value":{"Fn::Join":["",["/ec2/keypair/",{"Fn::GetAtt":["LabKeyPair843C1065","KeyPairId"]}]]}}
+[+] Output PageBucketName PageBucketName: {"Description":"Private S3 content bucket","Value":{"Ref":"PageBucket5D37958D"}}
+[+] Output PageObjectKey PageObjectKey: {"Description":"HTML object downloaded at instance launch","Value":"index.html"}
+[+] Output AppRoleArn AppRoleArn: {"Description":"Least privilege instance role","Value":{"Fn::GetAtt":["AppInstanceRoleC467FFEA","Arn"]}}
+[+] Output JumpRoleArn JumpRoleArn: {"Description":"Jump host role without S3 access","Value":{"Fn::GetAtt":["JumpRole4CF6A05D","Arn"]}}
+[+] Output AlbSecurityGroupId AlbSecurityGroupId: {"Description":"Inbound HTTP from internet","Value":{"Fn::GetAtt":["AlbSecurityGroup86A59E99","GroupId"]}}
+[+] Output AppSecurityGroupId AppSecurityGroupId: {"Description":"Inbound HTTP from ALB and SSH from jump","Value":{"Fn::GetAtt":["AppSecurityGroupC396D536","GroupId"]}}
+[+] Output JumpSecurityGroupId JumpSecurityGroupId: {"Description":"Inbound SSH from sshCidr","Value":{"Fn::GetAtt":["JumpSecurityGroup84E31BC5","GroupId"]}}
+[+] Output SshAllowedCidr SshAllowedCidr: {"Description":"Your IPv4 /32 allowed to SSH","Value":"49.36.32.192/32"}
+
+
+
+✨  Number of stacks with differences: 1
+
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·VPC_CDKon  master [✘!?] 
+➜ npx cdk --app "npx ts-node --prefer-ts-exts bin/vpc_cdk.ts" \
+  -c sshCidr="${MY_IP}/32" deploy VpcNginxAlbStack
+
+✨  Synthesis time: 9.53s
+
+VpcNginxAlbStack: start: Building VpcNginxAlbStack/Custom::VpcRestrictDefaultSGCustomResourceProvider Code
+VpcNginxAlbStack: success: Built VpcNginxAlbStack/Custom::VpcRestrictDefaultSGCustomResourceProvider Code
+VpcNginxAlbStack: start: Building VpcNginxAlbStack/Custom::S3AutoDeleteObjectsCustomResourceProvider Code
+VpcNginxAlbStack: success: Built VpcNginxAlbStack/Custom::S3AutoDeleteObjectsCustomResourceProvider Code
+VpcNginxAlbStack: start: Building PageDeployment/AwsCliLayer/Code
+VpcNginxAlbStack: success: Built PageDeployment/AwsCliLayer/Code
+VpcNginxAlbStack: start: Building Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/Code
+VpcNginxAlbStack: success: Built Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/Code
+VpcNginxAlbStack: start: Building PageDeployment/Asset1
+VpcNginxAlbStack: success: Built PageDeployment/Asset1
+VpcNginxAlbStack: start: Publishing PageDeployment/AwsCliLayer/Code (606075279047-ap-south-1-46a4eb51)
+VpcNginxAlbStack: start: Publishing VpcNginxAlbStack/Custom::S3AutoDeleteObjectsCustomResourceProvider Code (606075279047-ap-south-1-93210f27)
+VpcNginxAlbStack: start: Publishing Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/Code (606075279047-ap-south-1-2c0d7dc5)
+VpcNginxAlbStack: start: Publishing VpcNginxAlbStack/Custom::VpcRestrictDefaultSGCustomResourceProvider Code (606075279047-ap-south-1-80d5f0be)
+VpcNginxAlbStack: start: Publishing PageDeployment/Asset1 (606075279047-ap-south-1-01f99c86)
+VpcNginxAlbStack: success: Published VpcNginxAlbStack/Custom::S3AutoDeleteObjectsCustomResourceProvider Code (606075279047-ap-south-1-93210f27)
+VpcNginxAlbStack: success: Published VpcNginxAlbStack/Custom::VpcRestrictDefaultSGCustomResourceProvider Code (606075279047-ap-south-1-80d5f0be)
+VpcNginxAlbStack: success: Published Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/Code (606075279047-ap-south-1-2c0d7dc5)
+VpcNginxAlbStack: success: Published PageDeployment/Asset1 (606075279047-ap-south-1-01f99c86)
+VpcNginxAlbStack: success: Published PageDeployment/AwsCliLayer/Code (606075279047-ap-south-1-46a4eb51)
+VpcNginxAlbStack: creating CloudFormation changeset...
+Stack VpcNginxAlbStack
+IAM Statement Changes
+┌───┬─────────────────────────────────────────────┬────────┬─────────────────────────────────────────────┬─────────────────────────────────────────────┬────────────────────────────────────────────────┐
+│   │ Resource                                    │ Effect │ Action                                      │ Principal                                   │ Condition                                      │
+├───┼─────────────────────────────────────────────┼────────┼─────────────────────────────────────────────┼─────────────────────────────────────────────┼────────────────────────────────────────────────┤
+│ + │ ${AppInstanceRole.Arn}                      │ Allow  │ sts:AssumeRole                              │ Service:ec2.amazonaws.com                   │                                                │
+├───┼─────────────────────────────────────────────┼────────┼─────────────────────────────────────────────┼─────────────────────────────────────────────┼────────────────────────────────────────────────┤
+│ + │ ${Custom::CDKBucketDeployment8693BB64968944 │ Allow  │ sts:AssumeRole                              │ Service:lambda.amazonaws.com                │                                                │
+│   │ B69AAFB0CC9EB8756C/ServiceRole.Arn}         │        │                                             │                                             │                                                │
+├───┼─────────────────────────────────────────────┼────────┼─────────────────────────────────────────────┼─────────────────────────────────────────────┼────────────────────────────────────────────────┤
+│ + │ ${Custom::S3AutoDeleteObjectsCustomResource │ Allow  │ sts:AssumeRole                              │ Service:lambda.amazonaws.com                │                                                │
+│   │ Provider/Role.Arn}                          │        │                                             │                                             │                                                │
+├───┼─────────────────────────────────────────────┼────────┼─────────────────────────────────────────────┼─────────────────────────────────────────────┼────────────────────────────────────────────────┤
+│ + │ ${Custom::VpcRestrictDefaultSGCustomResourc │ Allow  │ sts:AssumeRole                              │ Service:lambda.amazonaws.com                │                                                │
+│   │ eProvider/Role.Arn}                         │        │                                             │                                             │                                                │
+├───┼─────────────────────────────────────────────┼────────┼─────────────────────────────────────────────┼─────────────────────────────────────────────┼────────────────────────────────────────────────┤
+│ + │ ${JumpRole.Arn}                             │ Allow  │ sts:AssumeRole                              │ Service:ec2.amazonaws.com                   │                                                │
+├───┼─────────────────────────────────────────────┼────────┼─────────────────────────────────────────────┼─────────────────────────────────────────────┼────────────────────────────────────────────────┤
+│ + │ ${PageBucket.Arn}                           │ Deny   │ s3:*                                        │ AWS:*                                       │ "Bool": {                                      │
+│   │ ${PageBucket.Arn}/*                         │        │                                             │                                             │   "aws:SecureTransport": "false"               │
+│   │                                             │        │                                             │                                             │ }                                              │
+│ + │ ${PageBucket.Arn}                           │ Allow  │ s3:DeleteObject*                            │ AWS:${Custom::S3AutoDeleteObjectsCustomReso │                                                │
+│   │ ${PageBucket.Arn}/*                         │        │ s3:GetBucket*                               │ urceProvider/Role.Arn}                      │                                                │
+│   │                                             │        │ s3:List*                                    │                                             │                                                │
+│   │                                             │        │ s3:PutBucketPolicy                          │                                             │                                                │
+│ + │ ${PageBucket.Arn}                           │ Allow  │ s3:Abort*                                   │ AWS:${Custom::CDKBucketDeployment8693BB6496 │                                                │
+│   │ ${PageBucket.Arn}/*                         │        │ s3:DeleteObject*                            │ 8944B69AAFB0CC9EB8756C/ServiceRole}         │                                                │
+│   │                                             │        │ s3:GetBucket*                               │                                             │                                                │
+│   │                                             │        │ s3:GetObject*                               │                                             │                                                │
+│   │                                             │        │ s3:List*                                    │                                             │                                                │
+│   │                                             │        │ s3:PutObject                                │                                             │                                                │
+│   │                                             │        │ s3:PutObjectLegalHold                       │                                             │                                                │
+│   │                                             │        │ s3:PutObjectRetention                       │                                             │                                                │
+│   │                                             │        │ s3:PutObjectTagging                         │                                             │                                                │
+│   │                                             │        │ s3:PutObjectVersionTagging                  │                                             │                                                │
+├───┼─────────────────────────────────────────────┼────────┼─────────────────────────────────────────────┼─────────────────────────────────────────────┼────────────────────────────────────────────────┤
+│ + │ ${PageBucket.Arn}/index.html                │ Allow  │ s3:GetObject                                │ AWS:${AppInstanceRole}                      │                                                │
+├───┼─────────────────────────────────────────────┼────────┼─────────────────────────────────────────────┼─────────────────────────────────────────────┼────────────────────────────────────────────────┤
+│ + │ arn:aws:ec2:ap-south-1:606075279047:securit │ Allow  │ ec2:AuthorizeSecurityGroupEgress            │ AWS:${Custom::VpcRestrictDefaultSGCustomRes │                                                │
+│   │ y-group/${LabVpc.DefaultSecurityGroup}      │        │ ec2:AuthorizeSecurityGroupIngress           │ ourceProvider/Role}                         │                                                │
+│   │                                             │        │ ec2:RevokeSecurityGroupEgress               │                                             │                                                │
+│   │                                             │        │ ec2:RevokeSecurityGroupIngress              │                                             │                                                │
+├───┼─────────────────────────────────────────────┼────────┼─────────────────────────────────────────────┼─────────────────────────────────────────────┼────────────────────────────────────────────────┤
+│ + │ arn:aws:s3:::cdk-hnb659fds-assets-606075279 │ Allow  │ s3:GetBucket*                               │ AWS:${Custom::CDKBucketDeployment8693BB6496 │                                                │
+│   │ 047-ap-south-1                              │        │ s3:GetObject*                               │ 8944B69AAFB0CC9EB8756C/ServiceRole}         │                                                │
+│   │ arn:aws:s3:::cdk-hnb659fds-assets-606075279 │        │ s3:List*                                    │                                             │                                                │
+│   │ 047-ap-south-1/*                            │        │                                             │                                             │                                                │
+└───┴─────────────────────────────────────────────┴────────┴─────────────────────────────────────────────┴─────────────────────────────────────────────┴────────────────────────────────────────────────┘
+IAM Policy Changes
+┌───┬────────────────────────────────────────────────────────────────────────────┬──────────────────────────────────────────────────────────────────────────────────────────────┐
+│   │ Resource                                                                   │ Managed Policy ARN                                                                           │
+├───┼────────────────────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────┤
+│ + │ ${Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/ServiceRole} │ arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole               │
+├───┼────────────────────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────┤
+│ + │ ${Custom::S3AutoDeleteObjectsCustomResourceProvider/Role}                  │ {"Fn::Sub":"arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"} │
+├───┼────────────────────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────┤
+│ + │ ${Custom::VpcRestrictDefaultSGCustomResourceProvider/Role}                 │ {"Fn::Sub":"arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"} │
+└───┴────────────────────────────────────────────────────────────────────────────┴──────────────────────────────────────────────────────────────────────────────────────────────┘
+Security Group Changes
+┌───┬──────────────────────────────┬─────┬────────────┬──────────────────────────────┐
+│   │ Group                        │ Dir │ Protocol   │ Peer                         │
+├───┼──────────────────────────────┼─────┼────────────┼──────────────────────────────┤
+│ + │ ${AlbSecurityGroup.GroupId}  │ In  │ TCP 80     │ Everyone (IPv4)              │
+│ + │ ${AlbSecurityGroup.GroupId}  │ Out │ TCP 80     │ ${AppSecurityGroup.GroupId}  │
+├───┼──────────────────────────────┼─────┼────────────┼──────────────────────────────┤
+│ + │ ${AppSecurityGroup.GroupId}  │ In  │ TCP 80     │ ${AlbSecurityGroup.GroupId}  │
+│ + │ ${AppSecurityGroup.GroupId}  │ In  │ TCP 22     │ ${JumpSecurityGroup.GroupId} │
+│ + │ ${AppSecurityGroup.GroupId}  │ Out │ Everything │ Everyone (IPv4)              │
+├───┼──────────────────────────────┼─────┼────────────┼──────────────────────────────┤
+│ + │ ${JumpSecurityGroup.GroupId} │ In  │ TCP 22     │ 49.36.32.192/32              │
+│ + │ ${JumpSecurityGroup.GroupId} │ Out │ TCP 22     │ ${AppSecurityGroup.GroupId}  │
+└───┴──────────────────────────────┴─────┴────────────┴──────────────────────────────┘
+(NOTE: There may be security-related changes not in this list. See https://github.com/aws/aws-cdk/issues/1299)
+
+
+Stack includes security-sensitive updates and "--require-approval" is set to 'broadening'.
+Do you wish to deploy these changes? (y/n) y
+VpcNginxAlbStack: deploying... [1/1]
+
+✅  VpcNginxAlbStack
+
+✨  Deployment time: 199.82s
+
+Outputs:
+VpcNginxAlbStack.AlbArn = arn:aws:elasticloadbalancing:ap-south-1:606075279047:loadbalancer/app/VpcNgi-Publi-6fMN9fsq55ey/aa4002e9cb7b930e
+VpcNginxAlbStack.AlbDnsName = VpcNgi-Publi-6fMN9fsq55ey-1015874713.ap-south-1.elb.amazonaws.com
+VpcNginxAlbStack.AlbSecurityGroupId = sg-0e3ac4b5b97ca07da
+VpcNginxAlbStack.AppRoleArn = arn:aws:iam::606075279047:role/VpcNginxAlbStack-AppInstanceRoleC467FFEA-QiwqYRdPTHRE
+VpcNginxAlbStack.AppSecurityGroupId = sg-0f26cb0c43a2393ef
+VpcNginxAlbStack.ApplicationUrl = http://VpcNgi-Publi-6fMN9fsq55ey-1015874713.ap-south-1.elb.amazonaws.com/
+VpcNginxAlbStack.AsgName = VpcNginxAlbStack-AppAsgASGE6306ECF-FTWdgTC8qWd3
+VpcNginxAlbStack.DefaultNaclId = acl-086053670d9b74103
+VpcNginxAlbStack.InternetGatewayId = igw-019c0a673d01f1751
+VpcNginxAlbStack.JumpHostId = i-0338229e704bc569f
+VpcNginxAlbStack.JumpHostPublicIp = 13.233.142.32
+VpcNginxAlbStack.JumpRoleArn = arn:aws:iam::606075279047:role/VpcNginxAlbStack-JumpRole4CF6A05D-2qGb9wXh4lDZ
+VpcNginxAlbStack.JumpSecurityGroupId = sg-01095c068da718f3b
+VpcNginxAlbStack.KeyPairName = VpcNginxAlbStackLabKeyPair239ED2FD
+VpcNginxAlbStack.KeyPairSsmParameter = /ec2/keypair/key-0db6d1b035823111f
+VpcNginxAlbStack.LaunchTemplateId = lt-04c060e4b69be57f5
+VpcNginxAlbStack.NatGatewayId = nat-098f1129f6e89de17
+VpcNginxAlbStack.PageBucketName = vpcnginxalbstack-pagebucket5d37958d-guem7h3hwlda
+VpcNginxAlbStack.PageObjectKey = index.html
+VpcNginxAlbStack.PrivateRouteTableIds = rtb-066b586bd4adb212c,rtb-05ea842f5fd5dd756
+VpcNginxAlbStack.PrivateSubnetIds = subnet-0e38b0a32680dec70,subnet-0fb693c5510c8ef90
+VpcNginxAlbStack.PublicRouteTableIds = rtb-07ed3762b2773fc16,rtb-0286e0802c87edfe9
+VpcNginxAlbStack.PublicSubnetIds = subnet-0af9badbadfee2e93,subnet-075b32a7657c071fb
+VpcNginxAlbStack.S3EndpointId = vpce-0c37b864dd7dbaef3
+VpcNginxAlbStack.SshAllowedCidr = 49.36.32.192/32
+VpcNginxAlbStack.TargetGroupArn = arn:aws:elasticloadbalancing:ap-south-1:606075279047:targetgroup/VpcNgi-Publi-NOEADSAIPZGI/9523e4532b5427be
+VpcNginxAlbStack.VpcId = vpc-04b5a6c43853f4b9b
+Stack ARN:
+arn:aws:cloudformation:ap-south-1:606075279047:stack/VpcNginxAlbStack/6ba0c1c0-b7e4-11f1-afe5-0220d2af102b
+
+✨  Total time: 291.05s
+
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·VPC_CDKon  master [✘!?] 
+➜ ll
+total 456
+drwxr-xr-x    3 mindstix-dev  staff    96B 24 Sep 10:15 bin
+-rw-r--r--    1 mindstix-dev  staff   129B 24 Sep 11:55 cdk.context.json
+-rw-r--r--    1 mindstix-dev  staff   5.8K 24 Sep 10:15 cdk.json
+drwxr-xr-x   18 mindstix-dev  staff   576B 24 Sep 12:26 cdk.out
+-rw-r--r--    1 mindstix-dev  staff   228B 24 Sep 10:15 jest.config.js
+drwxr-xr-x    3 mindstix-dev  staff    96B 24 Sep 11:03 lib
+drwxr-xr-x  216 mindstix-dev  staff   6.8K 24 Sep 11:17 node_modules
+-rw-r--r--    1 mindstix-dev  staff   198K 24 Sep 11:17 package-lock.json
+-rw-r--r--    1 mindstix-dev  staff   492B 24 Sep 11:17 package.json
+-rw-r--r--    1 mindstix-dev  staff   537B 24 Sep 10:15 README.md
+drwxr-xr-x    3 mindstix-dev  staff    96B 24 Sep 10:15 test
+-rw-r--r--    1 mindstix-dev  staff   810B 24 Sep 10:15 tsconfig.json
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·VPC_CDKon  master [✘!?] 
+➜ ll /.aws
+ls: /.aws: No such file or directory
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·VPC_CDKon  master [✘!?] 
+➜ cd
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·~
+➜ ll
+total 32
+drwxr-xr-x   5 mindstix-dev  staff   160B  1 Sep 12:55 bootcamp
+drwx------+  7 mindstix-dev  staff   224B 13 Sep 17:28 Desktop
+drwx------+  4 mindstix-dev  staff   128B 23 Sep 14:25 Documents
+drwx------@ 16 mindstix-dev  staff   512B 20 Sep 22:20 Downloads
+-rwx------   1 mindstix-dev  staff    46B 31 Aug 02:07 hello.sh
+drwx------@ 95 mindstix-dev  staff   3.0K  7 Sep 12:01 Library
+drwx------   4 mindstix-dev  staff   128B  8 Sep 21:32 Movies
+drwx------+  4 mindstix-dev  staff   128B 27 Aug 20:06 Music
+drwxr-xr-x   2 mindstix-dev  staff    64B  1 Sep 16:40 myapp
+-rw-r--r--   1 mindstix-dev  staff    87B  1 Sep 12:44 output.log
+drwx------+  5 mindstix-dev  staff   160B 28 Aug 11:56 Pictures
+drwxr-xr-x@  3 mindstix-dev  staff    96B  3 Sep 10:30 Postman
+drwxr-xr-x+  4 mindstix-dev  staff   128B 27 Aug 14:52 Public
+-rw-r--r--   1 mindstix-dev  staff    43B 31 Aug 01:07 README.md
+-rw-------   1 mindstix-dev  staff     4B 31 Aug 02:05 secret.txt
+drwxr-xr-x   2 mindstix-dev  staff    64B 31 Aug 02:09 shared
+drwxr-xr-x  17 mindstix-dev  staff   544B 10 Sep 11:48 Vy
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·~
+➜ ls -lart
+total 600
+drwxr-xr-x+  4 mindstix-dev  staff     128 27 Aug 14:52 Public
+-rw-------   1 mindstix-dev  staff       3 27 Aug 14:52 .CFUserTextEncoding
+drwxr-xr-x   6 root          admin     192 27 Aug 15:55 ..
+drwx------+  4 mindstix-dev  staff     128 27 Aug 20:06 Music
+drwx------+  5 mindstix-dev  staff     160 28 Aug 11:56 Pictures
+-rw-r--r--@  1 mindstix-dev  staff   12292 28 Aug 20:02 .DS_Store
+drwxr-xr-x   3 mindstix-dev  staff      96 31 Aug 01:04 .vim
+-rw-r--r--   1 mindstix-dev  staff      43 31 Aug 01:07 README.md
+-rw-------   1 mindstix-dev  staff      95 31 Aug 01:43 .bash_history
+drwxr-xr-x  22 mindstix-dev  staff     704 31 Aug 01:50 .oh-my-zsh
+-rw-------   1 mindstix-dev  staff       4 31 Aug 02:05 secret.txt
+-rwx------   1 mindstix-dev  staff      46 31 Aug 02:07 hello.sh
+drwxr-xr-x   2 mindstix-dev  staff      64 31 Aug 02:09 shared
+-rw-r--r--   1 mindstix-dev  staff      87  1 Sep 12:44 output.log
+drwxr-xr-x   5 mindstix-dev  staff     160  1 Sep 12:55 bootcamp
+drwxr-xr-x   2 mindstix-dev  staff      64  1 Sep 16:40 myapp
+-rw-r--r--   1 mindstix-dev  staff      71  2 Sep 10:27 .gitconfig
+drwxr-xr-x@  3 mindstix-dev  staff      96  3 Sep 10:30 Postman
+drwxr-xr-x@  3 mindstix-dev  staff      96  4 Sep 11:46 .vscode-shared
+drwxr-xr-x@  5 mindstix-dev  staff     160  4 Sep 11:46 .vscode
+drwx------@  5 mindstix-dev  staff     160  4 Sep 11:46 .copilot
+-rw-r--r--   1 mindstix-dev  staff     927  4 Sep 18:28 .spaceshiprc.zsh
+-r--r--r--   1 mindstix-dev  staff    1688  4 Sep 18:28 .spaceshiprc.zsh.zwc
+drwx------@ 95 mindstix-dev  staff    3040  7 Sep 12:01 Library
+drwxr-xr-x   5 mindstix-dev  staff     160  7 Sep 15:04 .aws
+drwx------+  4 mindstix-dev  staff     128  8 Sep 12:45 .Trash
+drwx------   4 mindstix-dev  staff     128  8 Sep 21:32 Movies
+drwx------   3 mindstix-dev  staff      96  9 Sep 11:10 .homebrew
+-rw-r--r--   1 mindstix-dev  staff    4401  9 Sep 11:48 .zshrc
+drwxr-xr-x   7 mindstix-dev  staff     224  9 Sep 11:49 .nvm
+drwxr-xr-x   3 mindstix-dev  staff      96  9 Sep 11:51 .cdk
+drwxr-xr-x  17 mindstix-dev  staff     544 10 Sep 11:48 Vy
+-rw-r--r--   1 mindstix-dev  staff   49577 11 Sep 13:51 .zcompdump-mindstixs-MacBook-Pro-5.9
+-r--r--r--   1 mindstix-dev  staff  117296 11 Sep 13:51 .zcompdump-mindstixs-MacBook-Pro-5.9.zwc
+drwx------+  7 mindstix-dev  staff     224 13 Sep 17:28 Desktop
+drwx------   7 mindstix-dev  staff     224 14 Sep 10:13 .ssh
+drwx------   6 mindstix-dev  staff     192 20 Sep 13:33 .zsh_sessions
+-rw-------   1 mindstix-dev  staff   26671 20 Sep 13:59 .viminfo
+drwx------@ 16 mindstix-dev  staff     512 20 Sep 22:20 Downloads
+drwx------+  4 mindstix-dev  staff     128 23 Sep 14:25 Documents
+-rw-------   1 mindstix-dev  staff      43 23 Sep 15:18 .lesshst
+drwxr-xr-x   6 mindstix-dev  staff     192 24 Sep 11:05 .npm
+-rw-------   1 mindstix-dev  staff   42843 24 Sep 12:37 .zsh_history
+drwxr-xr-x+ 44 mindstix-dev  staff    1408 24 Sep 12:37 .
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·~
+➜ cd .aws
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·~/.aws
+➜ ll
+total 16
+drwxr-xr-x  3 mindstix-dev  staff    96B  7 Sep 15:04 cli
+-rw-------  1 mindstix-dev  staff    97B  7 Sep 15:15 config
+-rw-------  1 mindstix-dev  staff   233B  7 Sep 15:15 credentials
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·~/.aws
+➜ cd credentials
+cd: not a directory: credentials
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·~/.aws
+➜ less credentials
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·~/.aws
+➜ cd cli
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·~/.aws/cli
+➜ ll
+total 0
+drwxr-xr-x  3 mindstix-dev  staff    96B 23 Sep 15:17 cache
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·~/.aws/cli
+➜ cd
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·~
+➜ cd Vy/
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·~/Vy
+➜ cd CDK
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·~/Vy/CDK
+➜ ll
+total 0
+drwxr-xr-x  16 mindstix-dev  staff   512B  9 Sep 11:53 firsr_cdk_project
+drwxr-xr-x  17 mindstix-dev  staff   544B 24 Sep 11:55 VPC_CDK
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·~/Vy/CDK
+➜ cd VPC_CDK
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·VPC_CDKon  master [✘!?] 
+➜ l
+total 472
+drwxr-xr-x   17 mindstix-dev  staff   544B 24 Sep 11:55 .
+drwxr-xr-x    4 mindstix-dev  staff   128B 24 Sep 10:15 ..
+drwxr-xr-x   12 mindstix-dev  staff   384B 24 Sep 12:38 .git
+-rw-r--r--    1 mindstix-dev  staff    93B 24 Sep 10:15 .gitignore
+-rw-r--r--    1 mindstix-dev  staff    65B 24 Sep 10:15 .npmignore
+drwxr-xr-x    3 mindstix-dev  staff    96B 24 Sep 10:15 bin
+-rw-r--r--    1 mindstix-dev  staff   129B 24 Sep 11:55 cdk.context.json
+-rw-r--r--    1 mindstix-dev  staff   5.8K 24 Sep 10:15 cdk.json
+drwxr-xr-x   18 mindstix-dev  staff   576B 24 Sep 12:26 cdk.out
+-rw-r--r--    1 mindstix-dev  staff   228B 24 Sep 10:15 jest.config.js
+drwxr-xr-x    3 mindstix-dev  staff    96B 24 Sep 11:03 lib
+drwxr-xr-x  216 mindstix-dev  staff   6.8K 24 Sep 11:17 node_modules
+-rw-r--r--    1 mindstix-dev  staff   198K 24 Sep 11:17 package-lock.json
+-rw-r--r--    1 mindstix-dev  staff   492B 24 Sep 11:17 package.json
+-rw-r--r--    1 mindstix-dev  staff   537B 24 Sep 10:15 README.md
+drwxr-xr-x    3 mindstix-dev  staff    96B 24 Sep 10:15 test
+-rw-r--r--    1 mindstix-dev  staff   810B 24 Sep 10:15 tsconfig.json
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·VPC_CDKon  master [✘!?] 
+➜ ll
+total 456
+drwxr-xr-x    3 mindstix-dev  staff    96B 24 Sep 10:15 bin
+-rw-r--r--    1 mindstix-dev  staff   129B 24 Sep 11:55 cdk.context.json
+-rw-r--r--    1 mindstix-dev  staff   5.8K 24 Sep 10:15 cdk.json
+drwxr-xr-x   18 mindstix-dev  staff   576B 24 Sep 12:26 cdk.out
+-rw-r--r--    1 mindstix-dev  staff   228B 24 Sep 10:15 jest.config.js
+drwxr-xr-x    3 mindstix-dev  staff    96B 24 Sep 11:03 lib
+drwxr-xr-x  216 mindstix-dev  staff   6.8K 24 Sep 11:17 node_modules
+-rw-r--r--    1 mindstix-dev  staff   198K 24 Sep 11:17 package-lock.json
+-rw-r--r--    1 mindstix-dev  staff   492B 24 Sep 11:17 package.json
+-rw-r--r--    1 mindstix-dev  staff   537B 24 Sep 10:15 README.md
+drwxr-xr-x    3 mindstix-dev  staff    96B 24 Sep 10:15 test
+-rw-r--r--    1 mindstix-dev  staff   810B 24 Sep 10:15 tsconfig.json
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·VPC_CDKon  master [✘!?] 
+➜ jjjjjj
+  [Restored 24 Sep 2026 at 12:42:20 PM]
+Last login: Thu Sep 24 12:42:14 on console
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·VPC_CDKon  master [✘!?] 
+➜ aws ssm get-parameter \
+  --region ap-south-1 \
+  --name /ec2/keypair/key-0db6d1b035823111f \
+  --with-decryption \
+  --query 'Parameter.Value' \
+  --output text > ~/.ssh/vpc-cdk.pem
+
+chmod 400 ~/.ssh/vpc-cdk.pem
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·VPC_CDKon  master [✘!?] 
+➜ test -s ~/.ssh/vpc-cdk.pem && ssh-keygen -y -f ~/.ssh/vpc-cdk.pem > /dev/null && echo "Key ready"
+Key ready
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·VPC_CDKon  master [✘!?] 
+➜ ssh -i ~/.ssh/vpc-cdk.pem ec2-user@13.233.142.32
+The authenticity of host '13.233.142.32 (13.233.142.32)' can't be established.
+ED25519 key fingerprint is: SHA256:4vDpKFeMZYQiiI5Bg7AfZ3MNB6Q2jjdbsZ3Os9eUqa4
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added '13.233.142.32' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+[ec2-user@ip-10-42-0-186 ~]$ 
+[ec2-user@ip-10-42-0-186 ~]$ 
+
+
+
+[ec2-user@ip-10-42-0-186 ~]$ 
+[ec2-user@ip-10-42-0-186 ~]$ 
+[ec2-user@ip-10-42-0-186 ~]$ 
+[ec2-user@ip-10-42-0-186 ~]$ 
+[ec2-user@ip-10-42-0-186 ~]$ 
+[ec2-user@ip-10-42-0-186 ~]$ 
+[ec2-user@ip-10-42-0-186 ~]$ 
+[ec2-user@ip-10-42-0-186 ~]$ ssh ec2-user@10.42.2.8
+The authenticity of host '10.42.2.8 (10.42.2.8)' can't be established.
+ED25519 key fingerprint is SHA256:sPjfdGGO70SU6ygk70R2Ux0Yod7S/7WHqod9KFUWtVg.
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added '10.42.2.8' (ED25519) to the list of known hosts.
+ec2-user@10.42.2.8: Permission denied (publickey,gssapi-keyex,gssapi-with-mic).
+[ec2-user@ip-10-42-0-186 ~]$ exit
+logout
+Connection to 13.233.142.32 closed.
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·VPC_CDKon  master [✘!?] 
+➜ 
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·VPC_CDK
+➜ 
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·VPC_CDK
+➜ 
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·VPC_CDKon  master [✘!?] 
+➜ scp -i ~/.ssh/vpc-cdk.pem ~/.ssh/vpc-cdk.pem ec2-user@13.233.142.32:~/
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+vpc-cdk.pem                                                                                                                                                             100%  388    11.3KB/s   00:00    
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·VPC_CDKon  master [✘!?] 
+➜ ssh -i ~/.ssh/vpc-cdk.pem ec2-user@13.233.142.32                      
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+Last login: Thu Sep 24 07:14:06 2026 from 49.36.32.192
+[ec2-user@ip-10-42-0-186 ~]$ ssh^Cc2-user@10.42.2.8
+[ec2-user@ip-10-42-0-186 ~]$ ^C
+[ec2-user@ip-10-42-0-186 ~]$ ^C
+[ec2-user@ip-10-42-0-186 ~]$ ll
+total 4
+-r--------. 1 ec2-user ec2-user 388 Sep 24 07:19 vpc-cdk.pem
+[ec2-user@ip-10-42-0-186 ~]$ ssh -i vpc-cdk.pem ec2-user@10.42.2.8
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+[ec2-user@ip-10-42-2-8 ~]$ 
+[ec2-user@ip-10-42-2-8 ~]$ 
+[ec2-user@ip-10-42-2-8 ~]$ 
+[ec2-user@ip-10-42-2-8 ~]$ 
+[ec2-user@ip-10-42-2-8 ~]$ 
+[ec2-user@ip-10-42-2-8 ~]$ 
+[ec2-user@ip-10-42-2-8 ~]$ 
+[ec2-user@ip-10-42-2-8 ~]$ 
+[ec2-user@ip-10-42-2-8 ~]$ 
+[ec2-user@ip-10-42-2-8 ~]$ 
+[ec2-user@ip-10-42-2-8 ~]$ hii
+-bash: hii: command not found
+[ec2-user@ip-10-42-2-8 ~]$ kill -9 -1
+Connection to 10.42.2.8 closed by remote host.
+Connection to 10.42.2.8 closed.
+[ec2-user@ip-10-42-0-186 ~]$ ssh -i vpc-cdk.pem ec2-user@10.42.2.8
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+Last login: Thu Sep 24 07:20:24 2026 from 10.42.0.186
+[ec2-user@ip-10-42-2-8 ~]$ psu
+-bash: psu: command not found
+[ec2-user@ip-10-42-2-8 ~]$ ps -ef
+UID          PID    PPID  C STIME TTY          TIME CMD
+root           1       0  0 06:55 ?        00:00:01 /usr/lib/systemd/systemd --switched-root --system --deserialize=32
+root           2       0  0 06:55 ?        00:00:00 [kthreadd]
+root           3       2  0 06:55 ?        00:00:00 [rcu_gp]
+root           4       2  0 06:55 ?        00:00:00 [rcu_par_gp]
+root           5       2  0 06:55 ?        00:00:00 [slub_flushwq]
+root           6       2  0 06:55 ?        00:00:00 [netns]
+root           8       2  0 06:55 ?        00:00:00 [kworker/0:0H-events_highpri]
+root          10       2  0 06:55 ?        00:00:00 [mm_percpu_wq]
+root          11       2  0 06:55 ?        00:00:00 [rcu_tasks_kthread]
+root          12       2  0 06:55 ?        00:00:00 [rcu_tasks_rude_kthread]
+root          13       2  0 06:55 ?        00:00:00 [rcu_tasks_trace_kthread]
+root          14       2  0 06:55 ?        00:00:00 [ksoftirqd/0]
+root          15       2  0 06:55 ?        00:00:00 [rcu_preempt]
+root          16       2  0 06:55 ?        00:00:00 [migration/0]
+root          18       2  0 06:55 ?        00:00:00 [cpuhp/0]
+root          19       2  0 06:55 ?        00:00:00 [cpuhp/1]
+root          20       2  0 06:55 ?        00:00:00 [migration/1]
+root          21       2  0 06:55 ?        00:00:00 [ksoftirqd/1]
+root          23       2  0 06:55 ?        00:00:00 [kworker/1:0H-events_highpri]
+root          26       2  0 06:55 ?        00:00:00 [kdevtmpfs]
+root          27       2  0 06:55 ?        00:00:00 [inet_frag_wq]
+root          28       2  0 06:55 ?        00:00:00 [kauditd]
+root          29       2  0 06:55 ?        00:00:00 [khungtaskd]
+root          30       2  0 06:55 ?        00:00:00 [oom_reaper]
+root          31       2  0 06:55 ?        00:00:00 [kworker/u4:2-events_unbound]
+root          32       2  0 06:55 ?        00:00:00 [writeback]
+root          33       2  0 06:55 ?        00:00:00 [kcompactd0]
+root          35       2  0 06:55 ?        00:00:00 [khugepaged]
+root          36       2  0 06:55 ?        00:00:00 [cryptd]
+root          37       2  0 06:55 ?        00:00:00 [kintegrityd]
+root          38       2  0 06:55 ?        00:00:00 [kblockd]
+root          39       2  0 06:55 ?        00:00:00 [blkcg_punt_bio]
+root          40       2  0 06:55 ?        00:00:00 [tpm_dev_wq]
+root          41       2  0 06:55 ?        00:00:00 [md]
+root          42       2  0 06:55 ?        00:00:00 [edac-poller]
+root          43       2  0 06:55 ?        00:00:00 [watchdogd]
+root          44       2  0 06:55 ?        00:00:00 [quota_events_un]
+root          45       2  0 06:55 ?        00:00:00 [kworker/1:1H-kblockd]
+root          54       2  0 06:55 ?        00:00:00 [kswapd0]
+root          72       2  0 06:55 ?        00:00:00 [xfsalloc]
+root          73       2  0 06:55 ?        00:00:00 [xfs_mru_cache]
+root          76       2  0 06:55 ?        00:00:00 [kthrotld]
+root         124       2  0 06:55 ?        00:00:00 [nvme-wq]
+root         126       2  0 06:55 ?        00:00:00 [nvme-reset-wq]
+root         128       2  0 06:55 ?        00:00:00 [nvme-delete-wq]
+root         135       2  0 06:55 ?        00:00:00 [mld]
+root         136       2  0 06:55 ?        00:00:00 [ipv6_addrconf]
+root         137       2  0 06:55 ?        00:00:00 [kworker/0:1H-kblockd]
+root         178       2  0 06:55 ?        00:00:00 [kstrp]
+root         188       2  0 06:55 ?        00:00:00 [zswap-shrink]
+root         189       2  0 06:55 ?        00:00:00 [kworker/u5:0]
+root         786       2  0 06:55 ?        00:00:00 [xfs-buf/nvme0n1]
+root         787       2  0 06:55 ?        00:00:00 [xfs-conv/nvme0n]
+root         788       2  0 06:55 ?        00:00:00 [xfs-reclaim/nvm]
+root         789       2  0 06:55 ?        00:00:00 [xfs-blockgc/nvm]
+root         790       2  0 06:55 ?        00:00:00 [xfs-inodegc/nvm]
+root         791       2  0 06:55 ?        00:00:00 [xfs-log/nvme0n1]
+root         792       2  0 06:55 ?        00:00:00 [xfs-cil/nvme0n1]
+root         793       2  0 06:55 ?        00:00:00 [xfsaild/nvme0n1p1]
+root         839       1  0 06:55 ?        00:00:00 /usr/lib/systemd/systemd-journald
+root        1257       1  0 06:55 ?        00:00:00 /usr/lib/systemd/systemd-udevd
+systemd+    1281       1  0 06:55 ?        00:00:00 /usr/lib/systemd/systemd-resolved
+root        1282       2  0 06:55 ?        00:00:00 [kworker/1:3-xfs-conv/nvme0n1p1]
+root        1284       2  0 06:55 ?        00:00:00 [rpciod]
+root        1285       2  0 06:55 ?        00:00:00 [xprtiod]
+root        1286       1  0 06:55 ?        00:00:00 /sbin/auditd
+root        1307       2  0 06:55 ?        00:00:00 [ena]
+root        1421       1  0 06:55 ?        00:00:00 /usr/bin/systemd-inhibit --what=handle-suspend-key:handle-hibernate-key --who=ec2-hibinit-agent --why=acpid-sleep-handler --mode=block /usr/sbin/acpid
+root        1424       1  0 06:55 ?        00:00:00 /usr/sbin/irqbalance --foreground
+libstor+    1425       1  0 06:55 ?        00:00:00 /usr/bin/lsmd -d
+root        1428       1  0 06:55 ?        00:00:00 /usr/lib/systemd/systemd-homed
+root        1429       1  0 06:55 ?        00:00:00 /usr/lib/systemd/systemd-logind
+dbus        1451       1  0 06:55 ?        00:00:00 /usr/bin/dbus-broker-launch --scope system --audit
+systemd+    1452       1  0 06:55 ?        00:00:00 /usr/lib/systemd/systemd-networkd
+dbus        1454    1451  0 06:55 ?        00:00:00 dbus-broker --log 4 --controller 9 --machine-id ec29006f1c4811450fe829dae24199f9 --max-bytes 536870912 --max-fds 4096 --max-matches 16384 --audit
+root        1455    1421  0 06:55 ?        00:00:00 /usr/sbin/acpid -f
+root        1459       1  0 06:55 ?        00:00:00 /usr/sbin/gssproxy -D
+root        1604       1  0 06:55 ?        00:00:00 /usr/bin/amazon-ssm-agent
+root        1608       1  0 06:55 ?        00:00:00 sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups
+root        1623       1  0 06:55 ?        00:00:00 /usr/sbin/atd -f
+root        1629       1  0 06:55 tty1     00:00:00 /sbin/agetty -o -p -- \u --noclear - linux
+root        1630       1  0 06:55 ttyS0    00:00:00 /sbin/agetty -o -p -- \u --keep-baud 115200,57600,38400,9600 - vt220
+chrony      1640       1  0 06:55 ?        00:00:00 /usr/sbin/chronyd -F 2
+root        6523       1  0 06:56 ?        00:00:00 nginx: master process /usr/sbin/nginx
+nginx       6526    6523  0 06:56 ?        00:00:00 nginx: worker process
+nginx       6527    6523  0 06:56 ?        00:00:00 nginx: worker process
+root       25730       2  0 07:02 ?        00:00:00 [kworker/0:0-cgroup_release]
+root       25789       2  0 07:05 ?        00:00:00 [kworker/u4:0-events_unbound]
+root       25961       2  0 07:10 ?        00:00:00 [kworker/0:1-events]
+root       26081       2  0 07:14 ?        00:00:00 [kworker/1:1-cgroup_release]
+root       26084       2  0 07:15 ?        00:00:00 [kworker/u4:1-writeback]
+root       26143       2  0 07:16 ?        00:00:00 [kworker/0:2-cgroup_free]
+root       26257       2  0 07:20 ?        00:00:00 [kworker/1:0-cgroup_release]
+root       26263       1  0 07:20 ?        00:00:00 /usr/lib/systemd/systemd-userdbd
+root       26264   26263  0 07:20 ?        00:00:00 systemd-userwork: waiting...
+root       26265   26263  0 07:20 ?        00:00:00 systemd-userwork: waiting...
+root       26266   26263  0 07:20 ?        00:00:00 systemd-userwork: waiting...
+root       26307       2  0 07:20 ?        00:00:00 [kworker/0:3-xfs-conv/nvme0n1p1]
+root       26368    1608  0 07:24 ?        00:00:00 sshd-session: ec2-user [priv]
+ec2-user   26407       1  1 07:24 ?        00:00:00 /usr/lib/systemd/systemd --user
+ec2-user   26425   26407  0 07:24 ?        00:00:00 (sd-pam)
+ec2-user   26438   26368  0 07:24 ?        00:00:00 sshd-session: ec2-user@pts/0
+ec2-user   26439   26438  0 07:24 pts/0    00:00:00 -bash
+root       26443       1  0 07:24 ?        00:00:00 /usr/lib/systemd/systemd-hostnamed
+ec2-user   26465   26439  0 07:24 pts/0    00:00:00 ps -ef
+[ec2-user@ip-10-42-2-8 ~]$ curl localhost:80
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDK VPC Lab</title><style>body{font-family:system-ui;margin:12vh auto;max-width:42rem;padding:0 1rem}h1{color:#235789}</style></head>
+<body><h1>Hello from private Nginx!</h1><p>Internet → ALB → private Auto Scaling EC2.</p>
+<p>This HTML came from a private S3 bucket when the instance started.</p></body>
+</html>[ec2-user@ip-10-42-2-8 ~]$ sudo su root
+[root@ip-10-42-2-8 ec2-user]# kill -9 -1
+Connection to 10.42.2.8 closed by remote host.
+Connection to 10.42.2.8 closed.
+[ec2-user@ip-10-42-0-186 ~]$ ssh -i vpc-cdk.pem ec2-user@10.42.2.8
+ssh: connect to host 10.42.2.8 port 22: Connection refused
+[ec2-user@ip-10-42-0-186 ~]$ ssh -i vpc-cdk.pem ec2-user@10.42.2.8
+ssh: connect to host 10.42.2.8 port 22: Connection refused
+[ec2-user@ip-10-42-0-186 ~]$ Read from remote host 13.233.142.32: Connection reset by peer
+Connection to 13.233.142.32 closed.
+client_loop: send disconnect: Broken pipe
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·VPC_CDKon  master [✘!?] 
+➜ npx cdk --app "npx ts-node --prefer-ts-exts bin/vpc_cdk.ts" \
+  -c sshCidr="49.36.32.192/32" \
+  destroy VpcNginxAlbStack
+Are you sure you want to delete: VpcNginxAlbStack (y/n) y
+VpcNginxAlbStack: destroying... [1/1]
+
+✅  VpcNginxAlbStack: destroyed
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·VPC_CDKon  master [✘!?] 
+➜ ll
+total 456
+drwxr-xr-x    3 mindstix-dev  staff    96B 24 Sep 10:15 bin
+-rw-r--r--    1 mindstix-dev  staff   129B 24 Sep 11:55 cdk.context.json
+-rw-r--r--    1 mindstix-dev  staff   5.8K 24 Sep 10:15 cdk.json
+drwxr-xr-x   18 mindstix-dev  staff   576B 24 Sep 13:19 cdk.out
+-rw-r--r--    1 mindstix-dev  staff   228B 24 Sep 10:15 jest.config.js
+drwxr-xr-x    3 mindstix-dev  staff    96B 24 Sep 11:03 lib
+drwxr-xr-x  216 mindstix-dev  staff   6.8K 24 Sep 11:17 node_modules
+-rw-r--r--    1 mindstix-dev  staff   198K 24 Sep 11:17 package-lock.json
+-rw-r--r--    1 mindstix-dev  staff   492B 24 Sep 11:17 package.json
+-rw-r--r--    1 mindstix-dev  staff   537B 24 Sep 10:15 README.md
+drwxr-xr-x    3 mindstix-dev  staff    96B 24 Sep 10:15 test
+-rw-r--r--    1 mindstix-dev  staff   810B 24 Sep 10:15 tsconfig.json
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·VPC_CDKon  master [✘!?] 
+➜ git init
+Reinitialized existing Git repository in /Users/mindstix-dev/Vy/CDK/VPC_CDK/.git/
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·VPC_CDKon  master [✘!?] 
+➜ git add .
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·VPC_CDKon  master [✘+] 
+➜ git commit -m "VPC by CDK"
+[master 7387f19] VPC by CDK
+ 6 files changed, 6045 insertions(+), 34 deletions(-)
+ create mode 100644 cdk.context.json
+ delete mode 100644 lib/vpc_cdk-stack.ts
+ create mode 100644 lib/vpc_cdk.ts
+ create mode 100644 package-lock.json
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·VPC_CDKon  master 
+➜ git status
+On branch master
+nothing to commit, working tree clean
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·VPC_CDKon  master 
+➜ git remot -v
+git: 'remot' is not a git command. See 'git --help'.
+
+The most similar command is
+	remote
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·VPC_CDKon  master 
+➜ git remote -v
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·VPC_CDKon  master 
+➜ git remote add origin git@github.com:Vyankatesh-Zawar-Mindstix/CDK_VPC.git  
+
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·VPC_CDKon  master 
+➜ git push -u origin main
+error: src refspec main does not match any
+error: failed to push some refs to 'github.com:Vyankatesh-Zawar-Mindstix/CDK_VPC.git'
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·VPC_CDKon  master 
+➜ git branch -M main
+git push -u origin main
+Enumerating objects: 24, done.
+Counting objects: 100% (24/24), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (19/19), done.
+Writing objects: 100% (24/24), 53.06 KiB | 5.89 MiB/s, done.
+Total 24 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (2/2), done.
+To github.com:Vyankatesh-Zawar-Mindstix/CDK_VPC.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+mindstix-dev (Vy) at·mindstixs-MacBook-Pro in·VPC_CDKon  main 
