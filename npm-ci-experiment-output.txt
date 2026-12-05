@@ -1,0 +1,98 @@
+mindstix-dev (Vy) at·MacBookPro in·CDK_Assignmenton  main
+➜ git clone /Users/mindstix-dev/Vy/CDK/CDK_Assignment /Users/mindstix-dev/Vy/CDK/ci-experiment
+cd /Users/mindstix-dev/Vy/CDK/ci-experiment
+ls
+Cloning into '/Users/mindstix-dev/Vy/CDK/ci-experiment'...
+done.
+AGENTS.md         bin               cdk.json          jest.config.js    lib               package-lock.json package.json      README.md         test              tsconfig.json
+mindstix-dev (Vy) at·MacBookPro in·ci-experimenton  main
+➜ npm ci
+echo "exit code: $?"
+npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+
+added 298 packages, and audited 321 packages in 17s
+
+50 packages are looking for funding
+  run `npm fund` for details
+
+19 vulnerabilities (1 low, 18 moderate)
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+exit code: 0
+mindstix-dev (Vy) at·MacBookPro in·ci-experimenton  main
+➜ npm pkg set dependencies.lodash="^4.17.21"
+git diff
+mindstix-dev (Vy) at·MacBookPro in·ci-experimenton  main [!]
+➜ npm pkg set dependencies.lodash="^4.17.21"
+git diff | cat
+diff --git a/package.json b/package.json
+index 0c38cad..7aaa797 100644
+--- a/package.json
++++ b/package.json
+@@ -20,6 +20,7 @@
+   },
+   "dependencies": {
+     "aws-cdk-lib": "^2.277.0",
+-    "constructs": "^10.5.0"
++    "constructs": "^10.5.0",
++    "lodash": "^4.17.21"
+   }
+ }
+mindstix-dev (Vy) at·MacBookPro in·ci-experimenton  main [!]
+➜ npm ci > /Users/mindstix-dev/Vy/CDK/CDK_Assignment/npm-ci-mismatch.log 2>&1
+echo "exit code: $?"
+cat /Users/mindstix-dev/Vy/CDK/CDK_Assignment/npm-ci-mismatch.log
+exit code: 1
+npm error code EUSAGE
+npm error
+npm error `npm ci` can only install packages when your package.json and package-lock.json or npm-shrinkwrap.json are in sync. Please update your lock file with `npm install` before continuing.
+npm error
+npm error Missing: lodash@4.18.1 from lock file
+npm error
+npm error Clean install a project
+npm error
+npm error Usage:
+npm error npm ci
+npm error
+npm error Options:
+npm error [--install-strategy <hoisted|nested|shallow|linked>] [--legacy-bundling]
+npm error [--global-style] [--omit <dev|optional|peer> [--omit <dev|optional|peer> ...]]
+npm error [--include <prod|dev|optional|peer> [--include <prod|dev|optional|peer> ...]]
+npm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts] [--no-audit]
+npm error [--no-bin-links] [--no-fund] [--dry-run]
+npm error [-w|--workspace <workspace-name> [-w|--workspace <workspace-name> ...]]
+npm error [-ws|--workspaces] [--include-workspace-root] [--install-links]
+npm error
+npm error aliases: clean-install, ic, install-clean, isntall-clean
+npm error
+npm error Run "npm help ci" for more info
+npm error A complete log of this run can be found in: /Users/mindstix-dev/.npm/_logs/2026-12-05T12_45_15_973Z-debug-0.log
+mindstix-dev (Vy) at·MacBookPro in·ci-experimenton  main [!]
+➜ npm install
+git diff --stat | cat
+
+added 1 package, and audited 322 packages in 6s
+
+50 packages are looking for funding
+  run `npm fund` for details
+
+19 vulnerabilities (1 low, 18 moderate)
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+ package-lock.json | 13 ++++++++++++-
+ package.json      |  3 ++-
+ 2 files changed, 14 insertions(+), 2 deletions(-)
+mindstix-dev (Vy) at·MacBookPro in·ci-experimenton  main [!]
+➜ git add .
+mindstix-dev (Vy) at·MacBookPro in·ci-experimenton  main [+]
+➜ git remote -v
+origin  /Users/mindstix-dev/Vy/CDK/CDK_Assignment (fetch)
+origin  /Users/mindstix-dev/Vy/CDK/CDK_Assignment (push)
+mindstix-dev (Vy) at·MacBookPro in·ci-experimenton  main [+]
+➜
